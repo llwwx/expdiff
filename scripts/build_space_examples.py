@@ -47,7 +47,8 @@ def build() -> str:
         )
     js = "// Auto-generated from examples/ by scripts/build_space_examples.py — do not edit by hand.\n"
     js += "window.EXPDIFF_EXAMPLES = " + json.dumps(items, ensure_ascii=False, indent=2) + ";\n"
-    OUT.write_text(js, encoding="utf-8")
+    with OUT.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(js)
     return js
 
 

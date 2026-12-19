@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,19 +8,28 @@ version = "0.1.0"
 description = "Terminal experiment result table & metric diff auditor: align two versions of a results table and separate real gains, real regressions, seed noise and scale errors."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "expdiff contributors" }]
 keywords = ["ablation", "experiment", "diff", "csv", "latex", "booktabs", "reproducibility"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Environment :: Console",
   "Topic :: Scientific/Engineering",
 ]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "ruff", "matplotlib", "numpy"]
+test = ["pytest>=7.0", "hypothesis>=6.0", "ruff>=0.8"]
+figures = ["matplotlib>=3.7", "numpy>=1.24", "pillow>=9.5"]
+dev = [
+  "pytest>=7.0",
+  "hypothesis>=6.0",
+  "ruff>=0.8",
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pillow>=9.5",
+]
 
 [project.scripts]
 expdiff = "expdiff.cli:main"
@@ -32,6 +41,7 @@ where = ["src"]
 expdiff = ["polarity.json"]
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]
 addopts = "-q"
 

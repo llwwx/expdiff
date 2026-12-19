@@ -30,17 +30,29 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install package and dev tools
-        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+      - name: Verify Python and Node.js runtimes
+        run: python -c "import platform, shutil, subprocess; print('Python', platform.python_version()); node = shutil.which('node'); assert node, 'node not found on PATH'; print('Node', subprocess.check_output([node, '--version'], text=True).strip())"
+
+      - name: Upgrade pip
+        run: python -m pip install --upgrade pip
+
+      - name: Install package and test tools
+        run: python -m pip install -e ".[test]"
 
       - name: Lint with ruff (including E501 line length)
         run: ruff check src tests scripts benchmarks
 
+      - name: Check formatting with ruff
+        run: ruff format --check src tests scripts benchmarks
+
       - name: Run full test suite (examples, Hypothesis, v1 oracle, Node JS parity, rules)
         run: pytest -v
 
-      - name: CLI smoke tests
-        run: |
-          expdiff --version
-          expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
-          python -c "import subprocess, sys; r = subprocess.run(['expdiff', 'examples/broken/01_scale_mismatch/v1.csv', 'examples/broken/01_scale_mismatch/v2.csv', '--fail-on-regression', '--no-color']); sys.exit(0 if r.returncode == 1 else 1)"
+      - name: CLI smoke test (version)
+        run: expdiff --version
+
+      - name: CLI smoke test (healthy LaTeX exits 0)
+        run: expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
+
+      - name: CLI smoke test (broken CSV exits 1)
+        run: python -c "import shutil, subprocess, sys; exe = shutil.which('expdiff') or 'expdiff'; r = subprocess.run([exe, 'examples/broken/01_scale_mismatch/v1.csv', 'examples/broken/01_scale_mismatch/v2.csv', '--fail-on-regression', '--no-color']); sys.exit(0 if r.returncode == 1 else 1)"

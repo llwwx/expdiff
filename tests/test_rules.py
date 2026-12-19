@@ -1,12 +1,15 @@
 """Automated enforcement of every engineering rule declared in AGENTS.md / CLAUDE.md."""
+
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import re
 import shutil
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 
 from expdiff.cli import build_parser
@@ -20,23 +23,52 @@ REF_V1 = ROOT / "benchmarks/legacy/expdiff_v1"
 MAX_LINE_LENGTH = 110
 
 
+def _is_stdlib_module(name: str) -> bool:
+    """Return True if ``name`` is a Python stdlib module (compatible with Python 3.9+)."""
+    stdlib_names = getattr(sys, "stdlib_module_names", None)
+    if stdlib_names is not None:
+        return name in stdlib_names
+    if name in sys.builtin_module_names:
+        return True
+    spec = importlib.util.find_spec(name)
+    if spec is None:
+        return False
+    if spec.origin in ("built-in", "frozen"):
+        return True
+    if spec.origin is None:
+        return False
+    origin = Path(spec.origin).resolve()
+    if any(part in ("site-packages", "dist-packages") for part in origin.parts):
+        return False
+    if ROOT in origin.parents:
+        return False
+    paths = sysconfig.get_paths()
+    roots = [Path(paths[k]).resolve() for k in ("stdlib", "platstdlib") if paths.get(k)]
+    roots.append(Path(sys.base_prefix).resolve() / "DLLs")
+    return any(origin == r or r in origin.parents for r in roots)
+
+
 def test_rule_package_module_boundary():
     files = {p.name for p in PKG.iterdir() if p.is_file()}
     assert files == {"__init__.py", "__main__.py", "core.py", "render.py", "cli.py", "polarity.json"}
 
 
 def test_rule_zero_third_party_runtime_imports():
-    stdlib = sys.stdlib_module_names | {"__future__", "expdiff"}
+    allowed = {"__future__", "expdiff"}
     for py in sorted(PKG.glob("*.py")):
         tree = ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     top = alias.name.split(".")[0]
-                    assert top in stdlib, f"{py.name} imports non-stdlib module {top!r}"
+                    assert top in allowed or _is_stdlib_module(top), (
+                        f"{py.name} imports non-stdlib module {top!r}"
+                    )
             elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
                 top = node.module.split(".")[0]
-                assert top in stdlib, f"{py.name} imports non-stdlib module {top!r}"
+                assert top in allowed or _is_stdlib_module(top), (
+                    f"{py.name} imports non-stdlib module {top!r}"
+                )
 
 
 def test_rule_code_size_not_larger_than_v1_and_line_length_bounded():

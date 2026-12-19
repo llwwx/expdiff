@@ -20,15 +20,19 @@ NODE = shutil.which("node")
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js not found in PATH")
 
 _JS_DRIVER = r"""
-const fs = require("fs");
 const eng = require(process.argv[1]);
-const items = JSON.parse(fs.readFileSync(0, "utf8"));
-const out = items.map((it) => {
-  const ta = eng.readText(it.a, it.fmt || "auto");
-  const tb = eng.readText(it.b, it.fmt || "auto");
-  return eng.diffTables(ta, tb, it.opts || {}).toDict();
+const chunks = [];
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (c) => chunks.push(c));
+process.stdin.on("end", () => {
+  const items = JSON.parse(chunks.join(""));
+  const out = items.map((it) => {
+    const ta = eng.readText(it.a, it.fmt || "auto");
+    const tb = eng.readText(it.b, it.fmt || "auto");
+    return eng.diffTables(ta, tb, it.opts || {}).toDict();
+  });
+  process.stdout.write(JSON.stringify(out));
 });
-process.stdout.write(JSON.stringify(out));
 """
 
 
@@ -39,8 +43,9 @@ def _run_js_batch(items: list[dict]) -> list[dict]:
         text=True,
         encoding="utf-8",
         capture_output=True,
-        check=True,
+        check=False,
     )
+    assert proc.returncode == 0, f"Node driver failed ({proc.returncode}):\n{proc.stderr}"
     return json.loads(proc.stdout)
 
 

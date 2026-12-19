@@ -1,7 +1,8 @@
 """Apples-to-apples performance, memory, code-size and accuracy comparison: v0 vs v1 vs v2.
 
-    python -m benchmarks.perf
+python -m benchmarks.perf
 """
+
 from __future__ import annotations
 
 import gc
