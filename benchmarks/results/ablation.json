@@ -1,0 +1,1682 @@
+{
+  "v0": {
+    "engine": "v0",
+    "cases": 240,
+    "modules": {
+      "full model": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "M1 semantic alignment off (row position)": {
+        "verdict_accuracy": 0.2922,
+        "gate": {
+          "precision": 0.2765,
+          "recall": 0.6495,
+          "f1": 0.3878
+        },
+        "regression": {
+          "precision": 0.2046,
+          "recall": 0.5641,
+          "f1": 0.3003
+        },
+        "measurement_error": {
+          "precision": 0.9558,
+          "recall": 0.8975,
+          "f1": 0.9257
+        },
+        "hidden_subgroup": {
+          "precision": 0.2391,
+          "recall": 0.2857,
+          "f1": 0.2604
+        },
+        "false_gain_rate": 0.3898,
+        "noise_false_alarm_rate": 0.8589,
+        "unaligned_cells": 69,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.2703,
+          "rs": 0.3112,
+          "seed": 0.3021,
+          "seg": 0.2607
+        }
+      },
+      "M1 composite cells off (float() only)": {
+        "verdict_accuracy": 0.597,
+        "gate": {
+          "precision": 0.9468,
+          "recall": 0.7185,
+          "f1": 0.817
+        },
+        "regression": {
+          "precision": 0.915,
+          "recall": 0.6554,
+          "f1": 0.7638
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9058,
+          "f1": 0.9506
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 3123,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 0.0
+        }
+      },
+      "M1 seed aggregation off": {
+        "verdict_accuracy": 0.8227,
+        "gate": {
+          "precision": 1.0,
+          "recall": 0.7993,
+          "f1": 0.8884
+        },
+        "regression": {
+          "precision": 0.9883,
+          "recall": 0.7428,
+          "f1": 0.8481
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0,
+        "noise_false_alarm_rate": 0.0,
+        "unaligned_cells": 1443,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.0,
+          "seg": 1.0
+        }
+      },
+      "M1 all off": {
+        "verdict_accuracy": 0.1946,
+        "gate": {
+          "precision": 0.3109,
+          "recall": 0.527,
+          "f1": 0.3911
+        },
+        "regression": {
+          "precision": 0.2122,
+          "recall": 0.4062,
+          "f1": 0.2788
+        },
+        "measurement_error": {
+          "precision": 0.9558,
+          "recall": 0.8975,
+          "f1": 0.9257
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.2745,
+        "noise_false_alarm_rate": 0.6199,
+        "unaligned_cells": 2607,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.0,
+          "rs": 0.3112,
+          "seed": 0.2322,
+          "seg": 0.0822
+        }
+      },
+      "M2 polarity off (naive v2-v1 sign)": {
+        "verdict_accuracy": 0.8551,
+        "gate": {
+          "precision": 0.6758,
+          "recall": 0.7035,
+          "f1": 0.6894
+        },
+        "regression": {
+          "precision": 0.581,
+          "recall": 0.6178,
+          "f1": 0.5988
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0914,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8346,
+          "rs": 0.8686,
+          "seed": 0.729,
+          "seg": 0.9598
+        }
+      },
+      "M2 scale guard off": {
+        "verdict_accuracy": 0.9375,
+        "gate": {
+          "precision": 0.9558,
+          "recall": 0.8738,
+          "f1": 0.913
+        },
+        "regression": {
+          "precision": 0.8607,
+          "recall": 1.0,
+          "f1": 0.9251
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0329,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9067,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "M2 all off": {
+        "verdict_accuracy": 0.8152,
+        "gate": {
+          "precision": 0.6399,
+          "recall": 0.5998,
+          "f1": 0.6192
+        },
+        "regression": {
+          "precision": 0.5185,
+          "recall": 0.6178,
+          "f1": 0.5638
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.1155,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8346,
+          "rs": 0.7788,
+          "seed": 0.729,
+          "seg": 0.9598
+        }
+      },
+      "M3 noise band off": {
+        "verdict_accuracy": 0.8343,
+        "gate": {
+          "precision": 0.7213,
+          "recall": 0.9988,
+          "f1": 0.8376
+        },
+        "regression": {
+          "precision": 0.6638,
+          "recall": 1.0,
+          "f1": 0.798
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.5036,
+          "recall": 0.8961,
+          "f1": 0.6449
+        },
+        "false_gain_rate": 0.1046,
+        "noise_false_alarm_rate": 0.9993,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8526,
+          "rs": 0.9964,
+          "seed": 0.4213,
+          "seg": 0.8196
+        }
+      },
+      "M4 overhead audit off": {
+        "verdict_accuracy": 0.9764,
+        "gate": {
+          "precision": 0.9609,
+          "recall": 0.9938,
+          "f1": 0.9771
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9418,
+          "f1": 0.97
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0166,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 0.9949
+        }
+      },
+      "M4 subgroup audit off": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "M4 all off": {
+        "verdict_accuracy": 0.9764,
+        "gate": {
+          "precision": 0.9609,
+          "recall": 0.9938,
+          "f1": 0.9771
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9418,
+          "f1": 0.97
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0166,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 0.9949
+        }
+      }
+    },
+    "noise": {
+      "std k=0.5": {
+        "verdict_accuracy": 0.9469,
+        "gate": {
+          "precision": 0.8953,
+          "recall": 0.9988,
+          "f1": 0.9442
+        },
+        "regression": {
+          "precision": 0.8625,
+          "recall": 1.0,
+          "f1": 0.9262
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0338,
+        "noise_false_alarm_rate": 0.3133,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9987,
+          "rs": 0.9964,
+          "seed": 0.7082,
+          "seg": 1.0
+        }
+      },
+      "std k=1.0": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "std k=1.5": {
+        "verdict_accuracy": 0.9906,
+        "gate": {
+          "precision": 0.9859,
+          "recall": 0.9988,
+          "f1": 0.9923
+        },
+        "regression": {
+          "precision": 0.9735,
+          "recall": 1.0,
+          "f1": 0.9866
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0056,
+        "noise_false_alarm_rate": 0.046,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.9556,
+          "seg": 1.0
+        }
+      },
+      "std k=2.0": {
+        "verdict_accuracy": 0.9926,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.995,
+          "f1": 0.9932
+        },
+        "regression": {
+          "precision": 0.9803,
+          "recall": 0.9952,
+          "f1": 0.9877
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "std k=2.5": {
+        "verdict_accuracy": 0.9915,
+        "gate": {
+          "precision": 0.9969,
+          "recall": 0.9869,
+          "f1": 0.9919
+        },
+        "regression": {
+          "precision": 0.9871,
+          "recall": 0.9848,
+          "f1": 0.986
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0016,
+        "noise_false_alarm_rate": 0.0119,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9987,
+          "rs": 0.9964,
+          "seed": 0.9626,
+          "seg": 0.9994
+        }
+      },
+      "std k=3.0": {
+        "verdict_accuracy": 0.9737,
+        "gate": {
+          "precision": 0.998,
+          "recall": 0.9503,
+          "f1": 0.9736
+        },
+        "regression": {
+          "precision": 0.9882,
+          "recall": 0.9375,
+          "f1": 0.9622
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6471,
+          "recall": 0.8571,
+          "f1": 0.7374
+        },
+        "false_gain_rate": 0.001,
+        "noise_false_alarm_rate": 0.0074,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9665,
+          "rs": 0.9964,
+          "seed": 0.9404,
+          "seg": 0.9586
+        }
+      },
+      "welch k=1.0": {
+        "verdict_accuracy": 0.9903,
+        "gate": {
+          "precision": 0.9931,
+          "recall": 0.9882,
+          "f1": 0.9907
+        },
+        "regression": {
+          "precision": 0.9824,
+          "recall": 0.9864,
+          "f1": 0.9844
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0223,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.9536,
+          "seg": 1.0
+        }
+      }
+    },
+    "branches": {
+      "scale guard: % sign route only": {
+        "verdict_accuracy": 0.9375,
+        "gate": {
+          "precision": 0.9558,
+          "recall": 0.8738,
+          "f1": 0.913
+        },
+        "regression": {
+          "precision": 0.8607,
+          "recall": 1.0,
+          "f1": 0.9251
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0329,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9067,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "scale guard: bounded-lexicon route only": {
+        "verdict_accuracy": 0.963,
+        "gate": {
+          "precision": 0.9592,
+          "recall": 0.949,
+          "f1": 0.9541
+        },
+        "regression": {
+          "precision": 0.9163,
+          "recall": 1.0,
+          "f1": 0.9563
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.6371,
+          "f1": 0.7783
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9641,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "scale guard: paired-ratio route only": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "scale guard: all three routes (v0)": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "polarity: full-name lexicon only": {
+        "verdict_accuracy": 0.9697,
+        "gate": {
+          "precision": 0.9596,
+          "recall": 0.9596,
+          "f1": 0.9596
+        },
+        "regression": {
+          "precision": 0.9397,
+          "recall": 0.9495,
+          "f1": 0.9446
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 0.9598
+        }
+      },
+      "polarity: ignore header marks": {
+        "verdict_accuracy": 0.941,
+        "gate": {
+          "precision": 0.958,
+          "recall": 0.9217,
+          "f1": 0.9395
+        },
+        "regression": {
+          "precision": 0.9392,
+          "recall": 0.903,
+          "f1": 0.9208
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.6567,
+          "recall": 0.5714,
+          "f1": 0.6111
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9728,
+          "seed": 0.8801,
+          "seg": 0.8649
+        }
+      },
+      "polarity: header marks only": {
+        "verdict_accuracy": 0.8135,
+        "gate": {
+          "precision": 1.0,
+          "recall": 0.555,
+          "f1": 0.7138
+        },
+        "regression": {
+          "precision": 0.989,
+          "recall": 0.4319,
+          "f1": 0.6012
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0,
+        "noise_false_alarm_rate": 0.0,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8526,
+          "rs": 0.8743,
+          "seed": 0.4588,
+          "seg": 0.9598
+        }
+      },
+      "key: non-numeric columns only": {
+        "verdict_accuracy": 0.8706,
+        "gate": {
+          "precision": 0.9581,
+          "recall": 0.9236,
+          "f1": 0.9405
+        },
+        "regression": {
+          "precision": 0.9377,
+          "recall": 0.9167,
+          "f1": 0.9271
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9169,
+          "f1": 0.9566
+        },
+        "hidden_subgroup": {
+          "precision": 0.4206,
+          "recall": 0.5844,
+          "f1": 0.4891
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 876,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 0.4417
+        }
+      },
+      "key: first column only": {
+        "verdict_accuracy": 0.1425,
+        "gate": {
+          "precision": 1.0,
+          "recall": 0.097,
+          "f1": 0.1768
+        },
+        "regression": {
+          "precision": 1.0,
+          "recall": 0.1082,
+          "f1": 0.1952
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 0.5584,
+          "recall": 0.5584,
+          "f1": 0.5584
+        },
+        "false_gain_rate": 0.0,
+        "noise_false_alarm_rate": 0.0,
+        "unaligned_cells": 7040,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.0,
+          "rs": 0.0,
+          "seed": 0.0,
+          "seg": 0.7457
+        }
+      },
+      "subgroup: column route only": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 0.5584,
+          "recall": 0.5584,
+          "f1": 0.5584
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "subgroup: row route only": {
+        "verdict_accuracy": 0.9773,
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796
+        },
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.4416,
+          "f1": 0.6126
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      }
+    }
+  },
+  "current": {
+    "engine": "current",
+    "cases": 240,
+    "modules": {
+      "full model": {
+        "verdict_accuracy": 0.9942,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "M1 semantic alignment off (row position)": {
+        "verdict_accuracy": 0.2965,
+        "gate": {
+          "precision": 0.2778,
+          "recall": 0.6389,
+          "f1": 0.3872
+        },
+        "regression": {
+          "precision": 0.2045,
+          "recall": 0.5489,
+          "f1": 0.298
+        },
+        "measurement_error": {
+          "precision": 0.9259,
+          "recall": 0.9003,
+          "f1": 0.9129
+        },
+        "hidden_subgroup": {
+          "precision": 0.3,
+          "recall": 0.2727,
+          "f1": 0.2857
+        },
+        "false_gain_rate": 0.3817,
+        "noise_false_alarm_rate": 0.8092,
+        "unaligned_cells": 69,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.2709,
+          "rs": 0.3106,
+          "seed": 0.3271,
+          "seg": 0.2607
+        }
+      },
+      "M1 composite cells off (float() only)": {
+        "verdict_accuracy": 0.6138,
+        "gate": {
+          "precision": 0.988,
+          "recall": 0.716,
+          "f1": 0.8303
+        },
+        "regression": {
+          "precision": 0.9831,
+          "recall": 0.6506,
+          "f1": 0.783
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9418,
+          "f1": 0.97
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 3123,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 0.0
+        }
+      },
+      "M1 seed aggregation off": {
+        "verdict_accuracy": 0.8242,
+        "gate": {
+          "precision": 1.0,
+          "recall": 0.8005,
+          "f1": 0.8892
+        },
+        "regression": {
+          "precision": 1.0,
+          "recall": 0.7428,
+          "f1": 0.8524
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0,
+        "noise_false_alarm_rate": 0.0,
+        "unaligned_cells": 1443,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.0,
+          "seg": 1.0
+        }
+      },
+      "M1 all off": {
+        "verdict_accuracy": 0.1944,
+        "gate": {
+          "precision": 0.3106,
+          "recall": 0.527,
+          "f1": 0.3909
+        },
+        "regression": {
+          "precision": 0.2123,
+          "recall": 0.4046,
+          "f1": 0.2785
+        },
+        "measurement_error": {
+          "precision": 0.9259,
+          "recall": 0.9003,
+          "f1": 0.9129
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.2745,
+        "noise_false_alarm_rate": 0.6199,
+        "unaligned_cells": 2607,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.0,
+          "rs": 0.3106,
+          "seed": 0.2322,
+          "seg": 0.0822
+        }
+      },
+      "M2 polarity off (naive v2-v1 sign)": {
+        "verdict_accuracy": 0.8722,
+        "gate": {
+          "precision": 0.6998,
+          "recall": 0.7011,
+          "f1": 0.7004
+        },
+        "regression": {
+          "precision": 0.6131,
+          "recall": 0.6146,
+          "f1": 0.6138
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0794,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8346,
+          "rs": 0.8721,
+          "seed": 0.8177,
+          "seg": 0.9598
+        }
+      },
+      "M2 scale guard off": {
+        "verdict_accuracy": 0.9527,
+        "gate": {
+          "precision": 0.9901,
+          "recall": 0.8701,
+          "f1": 0.9262
+        },
+        "regression": {
+          "precision": 0.8916,
+          "recall": 0.9952,
+          "f1": 0.9406
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0202,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9067,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "M2 all off": {
+        "verdict_accuracy": 0.8308,
+        "gate": {
+          "precision": 0.6651,
+          "recall": 0.5973,
+          "f1": 0.6293
+        },
+        "regression": {
+          "precision": 0.5386,
+          "recall": 0.6146,
+          "f1": 0.5741
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.0582,
+          "f1": 0.1099
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.1035,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8346,
+          "rs": 0.7788,
+          "seed": 0.8177,
+          "seg": 0.9598
+        }
+      },
+      "M3 noise band off": {
+        "verdict_accuracy": 0.8359,
+        "gate": {
+          "precision": 0.7215,
+          "recall": 1.0,
+          "f1": 0.8382
+        },
+        "regression": {
+          "precision": 0.6677,
+          "recall": 1.0,
+          "f1": 0.8008
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 0.575,
+          "recall": 0.8961,
+          "f1": 0.7005
+        },
+        "false_gain_rate": 0.1046,
+        "noise_false_alarm_rate": 0.9993,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.8526,
+          "rs": 1.0,
+          "seed": 0.4213,
+          "seg": 0.8196
+        }
+      },
+      "M4 overhead audit off": {
+        "verdict_accuracy": 0.9932,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9913,
+          "f1": 0.9913
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9778,
+          "f1": 0.9888
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0039,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 0.9949
+        }
+      },
+      "M4 subgroup audit off": {
+        "verdict_accuracy": 0.9942,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "M4 all off": {
+        "verdict_accuracy": 0.9932,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9913,
+          "f1": 0.9913
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.9778,
+          "f1": 0.9888
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "false_gain_rate": 0.0039,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 0.9949
+        }
+      }
+    },
+    "noise": {
+      "std k=0.5": {
+        "verdict_accuracy": 0.9485,
+        "gate": {
+          "precision": 0.8954,
+          "recall": 1.0,
+          "f1": 0.9448
+        },
+        "regression": {
+          "precision": 0.8691,
+          "recall": 1.0,
+          "f1": 0.93
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0338,
+        "noise_false_alarm_rate": 0.3133,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9987,
+          "rs": 1.0,
+          "seed": 0.7082,
+          "seg": 1.0
+        }
+      },
+      "std k=1.0": {
+        "verdict_accuracy": 0.9789,
+        "gate": {
+          "precision": 0.9612,
+          "recall": 1.0,
+          "f1": 0.9802
+        },
+        "regression": {
+          "precision": 0.9505,
+          "recall": 1.0,
+          "f1": 0.9746
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.8801,
+          "seg": 1.0
+        }
+      },
+      "std k=1.5": {
+        "verdict_accuracy": 0.9922,
+        "gate": {
+          "precision": 0.9859,
+          "recall": 1.0,
+          "f1": 0.9929
+        },
+        "regression": {
+          "precision": 0.9819,
+          "recall": 1.0,
+          "f1": 0.9909
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0056,
+        "noise_false_alarm_rate": 0.046,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9556,
+          "seg": 1.0
+        }
+      },
+      "std k=2.0": {
+        "verdict_accuracy": 0.9942,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "std k=2.5": {
+        "verdict_accuracy": 0.9931,
+        "gate": {
+          "precision": 0.9969,
+          "recall": 0.9882,
+          "f1": 0.9925
+        },
+        "regression": {
+          "precision": 0.9959,
+          "recall": 0.9848,
+          "f1": 0.9903
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0016,
+        "noise_false_alarm_rate": 0.0119,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9987,
+          "rs": 1.0,
+          "seed": 0.9626,
+          "seg": 0.9994
+        }
+      },
+      "std k=3.0": {
+        "verdict_accuracy": 0.9753,
+        "gate": {
+          "precision": 0.998,
+          "recall": 0.9515,
+          "f1": 0.9742
+        },
+        "regression": {
+          "precision": 0.9974,
+          "recall": 0.9375,
+          "f1": 0.9665
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 0.9697,
+          "recall": 0.8312,
+          "f1": 0.8951
+        },
+        "false_gain_rate": 0.001,
+        "noise_false_alarm_rate": 0.0074,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 0.9665,
+          "rs": 1.0,
+          "seed": 0.9404,
+          "seg": 0.9586
+        }
+      }
+    },
+    "branches": {
+      "subgroup: cost columns counted as subgroups (v0 bug)": {
+        "verdict_accuracy": 0.9942,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      },
+      "re-add unit-suffix mismatch check": {
+        "verdict_accuracy": 0.9942,
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938
+        },
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        }
+      }
+    },
+    "parse_accuracy": {
+      "composite parser": {
+        "accuracy": 0.9993,
+        "cells": 14603
+      },
+      "float() only": {
+        "accuracy": 0.6777,
+        "cells": 14603
+      }
+    }
+  }
+}

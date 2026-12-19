@@ -1,0 +1,20 @@
+{"task": "SST-2", "method": "Full FT", "seed": 0, "acc": 92.01, "f1": 88.63, "loss": 0.2171}
+{"task": "SST-2", "method": "Full FT", "seed": 1, "acc": 91.99, "f1": 87.98, "loss": 0.2172}
+{"task": "SST-2", "method": "Full FT", "seed": 2, "acc": 92.49, "f1": 88.59, "loss": 0.2217}
+{"task": "SST-2", "method": "Full FT", "seed": 3, "acc": 92.19, "f1": 88.58, "loss": 0.2186}
+{"task": "SST-2", "method": "Full FT", "seed": 4, "acc": 91.52, "f1": 88.78, "loss": 0.2205}
+{"task": "SST-2", "method": "LoRA", "seed": 0, "acc": 91.97, "f1": 87.14, "loss": 0.211}
+{"task": "SST-2", "method": "LoRA", "seed": 1, "acc": 91.49, "f1": 87.69, "loss": 0.2197}
+{"task": "SST-2", "method": "LoRA", "seed": 2, "acc": 91.78, "f1": 88.13, "loss": 0.2156}
+{"task": "SST-2", "method": "LoRA", "seed": 3, "acc": 91.91, "f1": 88.08, "loss": 0.2154}
+{"task": "SST-2", "method": "LoRA", "seed": 4, "acc": 92.4, "f1": 88.15, "loss": 0.2224}
+{"task": "MRPC", "method": "Full FT", "seed": 0, "acc": 91.88, "f1": 88.07, "loss": 0.2167}
+{"task": "MRPC", "method": "Full FT", "seed": 1, "acc": 92.06, "f1": 88.68, "loss": 0.2189}
+{"task": "MRPC", "method": "Full FT", "seed": 2, "acc": 91.94, "f1": 87.97, "loss": 0.216}
+{"task": "MRPC", "method": "Full FT", "seed": 3, "acc": 92.53, "f1": 88.04, "loss": 0.2185}
+{"task": "MRPC", "method": "Full FT", "seed": 4, "acc": 92.25, "f1": 87.73, "loss": 0.2179}
+{"task": "MRPC", "method": "LoRA", "seed": 0, "acc": 92.26, "f1": 86.99, "loss": 0.2165}
+{"task": "MRPC", "method": "LoRA", "seed": 1, "acc": 91.76, "f1": 87.53, "loss": 0.2202}
+{"task": "MRPC", "method": "LoRA", "seed": 2, "acc": 91.78, "f1": 87.24, "loss": 0.2215}
+{"task": "MRPC", "method": "LoRA", "seed": 3, "acc": 92.03, "f1": 88.33, "loss": 0.2237}
+{"task": "MRPC", "method": "LoRA", "seed": 4, "acc": 91.93, "f1": 87.95, "loss": 0.2129}

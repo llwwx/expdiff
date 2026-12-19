@@ -1,0 +1,33 @@
+{
+ "story": "Rows reversed, columns permuted, '±' rewritten as '+-': git diff marks every line; only Ours changed.",
+ "cells": {
+  "Ours/MiT-B2/miou": [
+   "IMPROVED",
+   null
+  ],
+  "Ours/MiT-B2/macc": [
+   "IMPROVED",
+   null
+  ],
+  "Ours/MiT-B2/aacc": [
+   "NOISE",
+   null
+  ],
+  "DeepLabV3+/R50/miou": [
+   "UNCHANGED",
+   null
+  ],
+  "SegFormer/MiT-B2/miou": [
+   "UNCHANGED",
+   null
+  ]
+ },
+ "added": [
+  [
+   "Ours + CRF",
+   "MiT-B2"
+  ]
+ ],
+ "audits": [],
+ "failing": false
+}

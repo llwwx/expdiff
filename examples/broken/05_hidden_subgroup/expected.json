@@ -1,0 +1,21 @@
+{
+ "story": "Overall +0.8 hides an 8.5-point collapse on the Hard subset.",
+ "cells": {
+  "Ours/overall": [
+   "IMPROVED",
+   null
+  ],
+  "Ours/hard": [
+   "REGRESSED",
+   null
+  ],
+  "Ours/easy": [
+   "IMPROVED",
+   null
+  ]
+ },
+ "audits": [
+  "HIDDEN_REGRESSION"
+ ],
+ "failing": true
+}

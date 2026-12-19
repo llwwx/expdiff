@@ -1,0 +1,28 @@
+expdiff 项目补充声明（环境、数据、图件与已知边界说明）
+================================================================
+
+1. 运行环境与零依赖声明
+   - 本项目在本地 uv 管理的 CPython 3.12 虚拟环境中构建与验证，未修改系统代理或全局环境配置。
+   - 运行时核心包 src/expdiff/ 严格零第三方依赖，仅使用 Python 3.9+ 标准库，并通过 tests/test_rules.py 的 AST 导入扫描与 CI 自动校验；dev 依赖（pytest、hypothesis、ruff、matplotlib、numpy）仅用于测试、基准评测与配图生成。
+   - 浏览器端离线演示 space/ 为纯静态 HTML/CSS/JavaScript，零外部 CDN 资源、零 npm 构建依赖，可直接离线打开。
+
+2. 基准数据、实测口径与诚实复盘声明
+   - 消融与重构评测均基于确定性种子生成的合成实验结果表基准集（benchmarks/generate.py，seed=2026，共 240 组对比表、8,210 个配对指标单元格、14,603 个解析单元格，覆盖遥感定量表 rs、分割消融表 seg、原始多种子日志 seed 及论文 LaTeX/Markdown 装饰表 paper 四类场景）。
+   - 所有指标均由可复现命令实时产出并留档：
+     * benchmarks/results/ablation.json（python -m benchmarks.ablation）
+     * benchmarks/results/perf_compare.json（python -m benchmarks.perf，各版本间显式 gc.collect()）
+     * benchmarks/legacy/expdiff_v0/ 与 expdiff_v1/（冻结历史参考实现，供消融复现与 240 用例语义对拍）
+   - 说明（真值校准）：在 paper 族误判分析中发现 20 个单元格保留小数位后前后均值完全相同、仅标准差略有变化；因单元格判定针对均值变化，已统一修正真值标签为 SAME，并在完全相同的套件上重测 v0、v1、v2。
+   - 说明（重构目标诚实核查）：
+     * 早期单次未稳定基准曾测出 56.11 s 异常慢值，后续已移除该离群基线文件；同机公平对比下，v2 相对 v1 在 1 万行上实测为核心 diff 提速 6.8×（2.31 s → 0.34 s）、全流程提速 4.0×（2.83 s → 0.71 s）、峰值内存降低 21.1%（83.9 → 66.2 MiB），未达到 100× 的纯 Python 激进目标。
+     * 代码规模现已开启 E501（line-length = 110）并统一采用 ruff format 规范排版，杜绝拼行压缩；按不受换行影响的词法 token 与代码字符数统计，v2 相对 v1 精简 8.6% token（11,776 → 10,767）与 10.1% 字符（34,011 → 30,572），模块数从 6 减至 5，超 110 字符行从 26 降至 0，未达到 −50% 的代码减半目标。
+
+3. 论文配图生成与风格参考声明
+   - figures/ 下全部 4 组图件（fig1_overview、fig2_ablation、fig3_perf_sloc、fig4_case_heatmaps，均提供 800 dpi PNG 与纯矢量 EPS 双格式）及 assets/terminal-demo.svg 均由 scripts/make_figures.py 读取本地实测 JSON 与 examples/ 实时渲染生成，无手工修图或虚构数据。
+   - 排版布局参考了 Nature Methods（SpatialData 2025、Metric Pitfalls 2024）、Nature Machine Intelligence（EvoMerge 2025）与 NeurIPS（TransAgent 2024）等公开顶刊图例的模块化视觉规范，未复用任何原图素材；全部配色采用 Okabe–Ito 色盲友好调色板并预混为不透明 RGB 色值（legend.framealpha=1.0），确保 EPS 导出零透明通道警告。
+
+4. 已知适用边界与设计取舍
+   - 量纲守卫（SCALE_MISMATCH）针对实验指标中最常见的 [0, 1] 小数比例与 [0, 100] 百分比混用（较小值 ∈ (0, 1]、较大值 ∈ (1, 100] 且比值 ∈ [50, 200]）。
+   - 噪声带默认采用 k = 2.0 合并标准差准则（|Δ| ≤ 2 · sqrt((σ_A² + σ_B²)/2)，对应 ±1σ 误差棒重叠），默认假定表格 ± 后报告样本标准差 std；若表格报告标准误 SE 或 95% CI，可通过 --noise-k 显式调整。
+   - LaTeX 解析器以零依赖正则管线支持常见 tabular / tabular* / booktabs 规则、\multirow、\multicolumn、常见字体/颜色命令与 _{\pm ...}，不调用外部 TeX 引擎。
+   - Python 与 JavaScript 引擎均对多种子值排序后显式从左到右 IEEE-754 累加，保证跨运行时浮点一致；所有工程约束固化于 AGENTS.md / CLAUDE.md 并由 tests/test_rules.py 自动检验。

@@ -1,0 +1,27 @@
+{
+ "story": "Raw per-seed runs (5 seeds) are aggregated to mean \u00b1 std before diffing; LoRA on MRPC lost ~2.5 points of acc/F1, while its loss shift stays inside the overlapping error bars.",
+ "cells": {
+  "MRPC/LoRA/acc": [
+   "REGRESSED",
+   null
+  ],
+  "MRPC/LoRA/f1": [
+   "REGRESSED",
+   null
+  ],
+  "MRPC/LoRA/loss": [
+   "NOISE",
+   null
+  ],
+  "SST-2/LoRA/acc": [
+   "UNCHANGED",
+   null
+  ],
+  "MRPC/Full FT/acc": [
+   "UNCHANGED",
+   null
+  ]
+ },
+ "audits": [],
+ "failing": true
+}

@@ -1,0 +1,4 @@
+{"story": "Ours 'got faster' only because it moved to an A100; Mask2Former lost its latency entry.",
+ "cells": {"Ours/latency (ms)": ["ANOMALY", "HARDWARE_CHANGED"], "Mask2Former/latency (ms)": ["ANOMALY", "MISSING_VALUE"],
+           "Ours/miou": ["IMPROVED", null], "Ours/params (m)": ["UNCHANGED", null]},
+ "audits": ["HARDWARE_CHANGED", "HARDWARE_INCONSISTENT", "OVERHEAD_MISSING"], "failing": true}

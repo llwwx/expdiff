@@ -1,0 +1,5 @@
+dataset,method,OA,AA,Kappa
+Indian Pines,SVM,0.8012,0.7655,0.7731
+Indian Pines,Ours,0.8942,0.8711,0.8790
+Pavia U,SVM,0.8836,0.8571,0.8452
+Pavia U,Ours,0.9455,0.9301,0.9276

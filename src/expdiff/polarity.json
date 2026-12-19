@@ -1,0 +1,11 @@
+{
+  "higher": ["oa", "aa", "kappa", "psnr", "ssim", "uiqi", "qnr", "cc", "miou", "iou", "f1", "auc", "acc", "accuracy", "oacc", "aacc", "macc", "precision", "recall", "map", "ap", "ap50", "ap75", "dice", "top1", "top5", "bleu", "rouge", "meteor", "cider", "r2", "ndcg", "mrr", "em", "pearson", "spearman", "fps", "throughput", "score"],
+  "lower": ["rmse", "mae", "mse", "sad", "sam", "ergas", "fid", "kid", "lpips", "loss", "nll", "params", "flops", "macs", "gflops", "latency", "time", "runtime", "memory", "mem", "vram", "eer", "wer", "cer", "ppl", "perplexity", "hd95", "assd", "error", "err", "ece", "mape", "epe", "absrel"],
+  "overhead": ["params", "flops", "macs", "gflops", "latency", "time", "runtime", "memory", "mem", "vram", "fps", "throughput"],
+  "runtime": ["latency", "time", "runtime", "memory", "mem", "vram", "fps", "throughput"],
+  "hardware": ["gpu", "hardware", "device", "platform", "protocol", "precision_mode", "batch_size", "bs"],
+  "seed": ["seed", "seeds", "random_seed", "run", "trial", "rep"],
+  "key_hint": ["dataset", "data", "split", "subset", "task", "domain", "scene", "method", "model", "backbone", "encoder", "variant", "setting", "config", "ablation", "name", "exp", "experiment"],
+  "aggregate": ["overall", "avg", "average", "mean", "all", "total", "global"],
+  "ignore": ["note", "notes", "comment", "comments", "remark", "remarks", "url", "link", "citation", "commit"]
+}

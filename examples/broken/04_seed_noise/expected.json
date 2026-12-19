@@ -1,0 +1,3 @@
+{"story": "+0.04 Acc and +0.06 F1 sit far inside a ±0.65 seed band: not a gain.",
+ "cells": {"+ Adapter/acc": ["NOISE", null], "+ Adapter/f1": ["NOISE", null], "Baseline/acc": ["UNCHANGED", null]},
+ "audits": [], "failing": false}

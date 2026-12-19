@@ -1,0 +1,3 @@
+model,Overall ↑,Easy ↑,Medium ↑,Hard ↑
+Baseline,71.40,88.20,72.10,48.90
+Ours,75.30,91.80,76.40,52.60

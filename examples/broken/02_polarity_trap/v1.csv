@@ -1,0 +1,5 @@
+scene,method,RMSE,MAE,SAM,PSNR
+Chikusei,Bicubic,3.512,2.410,4.21,32.18
+Chikusei,Ours,2.104,1.388,2.95,36.40
+Houston,Bicubic,4.120,2.905,5.02,30.77
+Houston,Ours,2.533,1.702,3.41,34.92

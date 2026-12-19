@@ -1,0 +1,4 @@
+{"story": "Clean iteration: Ours gains on both datasets beyond the seed band and loses 0.04M parameters.",
+ "cells": {"Indian Pines/Ours/oa (%)": ["IMPROVED", null], "Indian Pines/Ours/kappa": ["IMPROVED", null],
+           "Indian Pines/Ours/params (m)": ["IMPROVED", null], "Pavia U/HybridSN/oa (%)": ["UNCHANGED", null]},
+ "audits": [], "failing": false}

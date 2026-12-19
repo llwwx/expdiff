@@ -1,0 +1,434 @@
+{
+  "versions": {
+    "v0": {
+      "loc": {
+        "modules": 6,
+        "lines": 1250,
+        "sloc": 1048,
+        "tokens": 12332,
+        "chars": 35380,
+        "raw_chars": 50844,
+        "max_line_len": 199,
+        "lines_over_110": 28,
+        "files": {
+          "__init__.py": {
+            "lines": 6,
+            "sloc": 4,
+            "tokens": 46,
+            "chars": 230,
+            "raw_chars": 328,
+            "max_line_len": 120,
+            "lines_over_110": 1
+          },
+          "__main__.py": {
+            "lines": 5,
+            "sloc": 3,
+            "tokens": 15,
+            "chars": 43,
+            "raw_chars": 52,
+            "max_line_len": 21,
+            "lines_over_110": 0
+          },
+          "audit.py": {
+            "lines": 529,
+            "sloc": 451,
+            "tokens": 5459,
+            "chars": 14357,
+            "raw_chars": 21916,
+            "max_line_len": 119,
+            "lines_over_110": 12
+          },
+          "cli.py": {
+            "lines": 86,
+            "sloc": 70,
+            "tokens": 807,
+            "chars": 3237,
+            "raw_chars": 3915,
+            "max_line_len": 111,
+            "lines_over_110": 2
+          },
+          "parse.py": {
+            "lines": 312,
+            "sloc": 254,
+            "tokens": 2467,
+            "chars": 7534,
+            "raw_chars": 10562,
+            "max_line_len": 199,
+            "lines_over_110": 5
+          },
+          "render.py": {
+            "lines": 312,
+            "sloc": 266,
+            "tokens": 3538,
+            "chars": 9979,
+            "raw_chars": 14071,
+            "max_line_len": 120,
+            "lines_over_110": 8
+          }
+        }
+      },
+      "accuracy": {
+        "cells": 8210,
+        "verdict_accuracy": 0.9773,
+        "regression": {
+          "precision": 0.9426,
+          "recall": 1.0,
+          "f1": 0.9705,
+          "tp": 1248,
+          "fp": 76,
+          "fn": 0
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 0.964,
+          "f1": 0.9817,
+          "tp": 348,
+          "fp": 0,
+          "fn": 13
+        },
+        "gate": {
+          "precision": 0.9611,
+          "recall": 0.9988,
+          "f1": 0.9796,
+          "tp": 1607,
+          "fp": 65,
+          "fn": 2
+        },
+        "hidden_subgroup": {
+          "precision": 0.6937,
+          "recall": 1.0,
+          "f1": 0.8191,
+          "tp": 77,
+          "fp": 34,
+          "fn": 0
+        },
+        "false_gain_rate": 0.0154,
+        "noise_false_alarm_rate": 0.1277,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 0.9964,
+          "seed": 0.8801,
+          "seg": 1.0
+        },
+        "parse_accuracy": 1.0,
+        "parse_cells": 14603
+      },
+      "throughput": [
+        {
+          "rows": 2000,
+          "cells": 16000,
+          "seconds": 0.663,
+          "rows_per_second": 3017,
+          "peak_mib": 17.02,
+          "input_mib": 0.45
+        },
+        {
+          "rows": 10000,
+          "cells": 80000,
+          "seconds": 4.0395,
+          "rows_per_second": 2476,
+          "peak_mib": 83.9,
+          "input_mib": 2.24
+        }
+      ],
+      "core_only_10k": {
+        "rows": 10000,
+        "cells": 80000,
+        "seconds": 3.9849,
+        "rows_per_second": 2509,
+        "peak_mib": 63.75
+      }
+    },
+    "v1": {
+      "loc": {
+        "modules": 6,
+        "lines": 1195,
+        "sloc": 999,
+        "tokens": 11776,
+        "chars": 34011,
+        "raw_chars": 48803,
+        "max_line_len": 199,
+        "lines_over_110": 26,
+        "files": {
+          "__init__.py": {
+            "lines": 6,
+            "sloc": 4,
+            "tokens": 46,
+            "chars": 230,
+            "raw_chars": 328,
+            "max_line_len": 120,
+            "lines_over_110": 1
+          },
+          "__main__.py": {
+            "lines": 5,
+            "sloc": 3,
+            "tokens": 15,
+            "chars": 43,
+            "raw_chars": 52,
+            "max_line_len": 21,
+            "lines_over_110": 0
+          },
+          "audit.py": {
+            "lines": 474,
+            "sloc": 402,
+            "tokens": 4908,
+            "chars": 13005,
+            "raw_chars": 19894,
+            "max_line_len": 119,
+            "lines_over_110": 10
+          },
+          "cli.py": {
+            "lines": 86,
+            "sloc": 70,
+            "tokens": 806,
+            "chars": 3238,
+            "raw_chars": 3915,
+            "max_line_len": 111,
+            "lines_over_110": 2
+          },
+          "parse.py": {
+            "lines": 312,
+            "sloc": 254,
+            "tokens": 2467,
+            "chars": 7534,
+            "raw_chars": 10562,
+            "max_line_len": 199,
+            "lines_over_110": 5
+          },
+          "render.py": {
+            "lines": 312,
+            "sloc": 266,
+            "tokens": 3534,
+            "chars": 9961,
+            "raw_chars": 14052,
+            "max_line_len": 120,
+            "lines_over_110": 8
+          }
+        }
+      },
+      "accuracy": {
+        "cells": 8210,
+        "verdict_accuracy": 0.9942,
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992,
+          "tp": 1242,
+          "fp": 14,
+          "fn": 6
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 361,
+          "fp": 0,
+          "fn": 0
+        },
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938,
+          "tp": 1603,
+          "fp": 14,
+          "fn": 6
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 77,
+          "fp": 0,
+          "fn": 0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        },
+        "parse_accuracy": 1.0,
+        "parse_cells": 14603
+      },
+      "throughput": [
+        {
+          "rows": 2000,
+          "cells": 16000,
+          "seconds": 0.4772,
+          "rows_per_second": 4191,
+          "peak_mib": 16.76,
+          "input_mib": 0.45
+        },
+        {
+          "rows": 10000,
+          "cells": 80000,
+          "seconds": 2.8347,
+          "rows_per_second": 3528,
+          "peak_mib": 83.9,
+          "input_mib": 2.24
+        }
+      ],
+      "core_only_10k": {
+        "rows": 10000,
+        "cells": 80000,
+        "seconds": 2.3056,
+        "rows_per_second": 4337,
+        "peak_mib": 57.18
+      }
+    },
+    "v2": {
+      "loc": {
+        "modules": 5,
+        "lines": 1289,
+        "sloc": 1141,
+        "tokens": 10767,
+        "chars": 30572,
+        "raw_chars": 45755,
+        "max_line_len": 110,
+        "lines_over_110": 0,
+        "files": {
+          "__init__.py": {
+            "lines": 16,
+            "sloc": 13,
+            "tokens": 44,
+            "chars": 213,
+            "raw_chars": 347,
+            "max_line_len": 94,
+            "lines_over_110": 0
+          },
+          "__main__.py": {
+            "lines": 5,
+            "sloc": 3,
+            "tokens": 15,
+            "chars": 43,
+            "raw_chars": 52,
+            "max_line_len": 21,
+            "lines_over_110": 0
+          },
+          "cli.py": {
+            "lines": 96,
+            "sloc": 79,
+            "tokens": 791,
+            "chars": 3057,
+            "raw_chars": 3761,
+            "max_line_len": 110,
+            "lines_over_110": 0
+          },
+          "core.py": {
+            "lines": 820,
+            "sloc": 727,
+            "tokens": 6556,
+            "chars": 17823,
+            "raw_chars": 28155,
+            "max_line_len": 108,
+            "lines_over_110": 0
+          },
+          "render.py": {
+            "lines": 352,
+            "sloc": 319,
+            "tokens": 3361,
+            "chars": 9436,
+            "raw_chars": 13440,
+            "max_line_len": 110,
+            "lines_over_110": 0
+          }
+        }
+      },
+      "accuracy": {
+        "cells": 8210,
+        "verdict_accuracy": 0.9942,
+        "regression": {
+          "precision": 0.9889,
+          "recall": 0.9952,
+          "f1": 0.992,
+          "tp": 1242,
+          "fp": 14,
+          "fn": 6
+        },
+        "measurement_error": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 361,
+          "fp": 0,
+          "fn": 0
+        },
+        "gate": {
+          "precision": 0.9913,
+          "recall": 0.9963,
+          "f1": 0.9938,
+          "tp": 1603,
+          "fp": 14,
+          "fn": 6
+        },
+        "hidden_subgroup": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 77,
+          "fp": 0,
+          "fn": 0
+        },
+        "false_gain_rate": 0.0027,
+        "noise_false_alarm_rate": 0.0245,
+        "unaligned_cells": 0,
+        "engine_errors": 0,
+        "per_family_accuracy": {
+          "paper": 1.0,
+          "rs": 1.0,
+          "seed": 0.9667,
+          "seg": 1.0
+        },
+        "parse_accuracy": 1.0,
+        "parse_cells": 14603
+      },
+      "throughput": [
+        {
+          "rows": 2000,
+          "cells": 16000,
+          "seconds": 0.0889,
+          "rows_per_second": 22490,
+          "peak_mib": 13.33,
+          "input_mib": 0.45
+        },
+        {
+          "rows": 10000,
+          "cells": 80000,
+          "seconds": 0.7091,
+          "rows_per_second": 14103,
+          "peak_mib": 66.19,
+          "input_mib": 2.24
+        },
+        {
+          "rows": 50000,
+          "cells": 400000,
+          "seconds": 6.9858,
+          "rows_per_second": 7157,
+          "peak_mib": 330.46,
+          "input_mib": 11.29
+        },
+        {
+          "rows": 100000,
+          "cells": 800000,
+          "seconds": 14.3965,
+          "rows_per_second": 6946,
+          "peak_mib": 661.09,
+          "input_mib": 22.61
+        }
+      ],
+      "core_only_10k": {
+        "rows": 10000,
+        "cells": 80000,
+        "seconds": 0.3388,
+        "rows_per_second": 29519,
+        "peak_mib": 51.43
+      }
+    }
+  }
+}

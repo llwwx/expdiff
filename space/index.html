@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>expdiff — Semantic Experiment Table Diff &amp; Auditor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">expdiff</span>
+      <span class="tagline">Semantic diff &amp; audit for ML / remote-sensing experiment tables — runs 100% locally in your browser</span>
+    </div>
+    <div class="meta-pills">
+      <span class="pill">Zero server · Offline JS engine</span>
+      <span class="pill">CSV · TSV · JSONL · Markdown · LaTeX</span>
+      <span class="pill">Okabe–Ito colorblind-safe</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card presets-card">
+      <div class="section-head">
+        <h2>Bundled Examples</h2>
+        <span id="story-banner" class="story-text">Select a failure mode or healthy pair below, or paste your own tables.</span>
+      </div>
+      <div id="preset-bar" class="preset-bar"></div>
+    </section>
+
+    <section class="editors-grid">
+      <div class="card editor-card">
+        <div class="editor-head">
+          <div class="editor-title">
+            <span class="badge badge-a">Table A</span>
+            <span>Baseline version</span>
+            <span id="fmt-a" class="fmt-tag">csv</span>
+          </div>
+          <label class="file-btn">Load file<input id="file-a" type="file" accept=".csv,.tsv,.tab,.jsonl,.ndjson,.md,.tex,.txt" hidden /></label>
+        </div>
+        <textarea id="input-a" spellcheck="false" placeholder="Paste CSV, TSV, JSONL, Markdown, or LaTeX tabular..."></textarea>
+      </div>
+
+      <div class="card editor-card">
+        <div class="editor-head">
+          <div class="editor-title">
+            <span class="badge badge-b">Table B</span>
+            <span>Candidate version</span>
+            <span id="fmt-b" class="fmt-tag">csv</span>
+          </div>
+          <div class="editor-actions">
+            <button id="btn-swap" class="ghost-btn" title="Swap Table A and Table B">Swap A ↔ B</button>
+            <label class="file-btn">Load file<input id="file-b" type="file" accept=".csv,.tsv,.tab,.jsonl,.ndjson,.md,.tex,.txt" hidden /></label>
+          </div>
+        </div>
+        <textarea id="input-b" spellcheck="false" placeholder="Paste CSV, TSV, JSONL, Markdown, or LaTeX tabular..."></textarea>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="control-group">
+        <label for="opt-key">Key columns</label>
+        <input id="opt-key" type="text" placeholder="auto-inferred (e.g. dataset,method)" />
+      </div>
+      <div class="control-group">
+        <label for="opt-higher">Higher ↑ override</label>
+        <input id="opt-higher" type="text" placeholder="e.g. custom_score" />
+      </div>
+      <div class="control-group">
+        <label for="opt-lower">Lower ↓ override</label>
+        <input id="opt-lower" type="text" placeholder="e.g. latency" />
+      </div>
+      <div class="control-group control-narrow">
+        <label for="opt-k">Noise band k = <strong id="k-label">2.0</strong>σ</label>
+        <input id="opt-k" type="range" min="0" max="3.5" step="0.25" value="2.0" />
+      </div>
+      <div class="control-group control-narrow">
+        <label for="opt-min">Min |Δ|</label>
+        <input id="opt-min" type="number" min="0" step="0.01" value="0" />
+      </div>
+      <div class="control-group control-narrow">
+        <label for="opt-only">Filter</label>
+        <select id="opt-only">
+          <option value="all">All cells</option>
+          <option value="changed">Changed only</option>
+          <option value="regressed">Regressed &amp; Anomaly</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="error-box" class="error-box hidden"></section>
+
+    <section id="results-section" class="card results-card">
+      <div class="kpi-strip">
+        <div id="gate-badge" class="gate-badge gate-pass">CI GATE: PASS</div>
+        <div id="kpi-counts" class="kpi-counts"></div>
+        <div id="kpi-meta" class="kpi-meta"></div>
+      </div>
+
+      <div id="audits-box" class="audits-box"></div>
+
+      <div class="tabs-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="matrix">Diff Matrix</button>
+          <button class="tab" data-tab="svg">SVG Heatmap</button>
+          <button class="tab" data-tab="latex">LaTeX (booktabs)</button>
+          <button class="tab" data-tab="markdown">Markdown</button>
+          <button class="tab" data-tab="json">JSON (expdiff/1)</button>
+        </div>
+        <div class="export-actions">
+          <button id="btn-copy" class="ghost-btn">Copy active output</button>
+          <button id="btn-download-svg" class="ghost-btn">Download .svg</button>
+          <button id="btn-download-json" class="ghost-btn">Download .json</button>
+        </div>
+      </div>
+
+      <div id="pane-matrix" class="tab-pane active">
+        <div class="table-wrap"><table id="diff-table"></table></div>
+        <div id="row-col-notes" class="row-col-notes"></div>
+      </div>
+      <div id="pane-svg" class="tab-pane"><div id="svg-preview" class="svg-preview"></div></div>
+      <div id="pane-latex" class="tab-pane"><pre id="out-latex" class="code-out"></pre></div>
+      <div id="pane-markdown" class="tab-pane"><pre id="out-markdown" class="code-out"></pre></div>
+      <div id="pane-json" class="tab-pane"><pre id="out-json" class="code-out"></pre></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>expdiff v0.1.0 · Pure Python stdlib CLI + parity-tested JS engine (`tests/test_js_parity.py`)</span>
+    <span>Palette: Okabe–Ito (#009E73 / #D55E00 / #8C8C8C / #0072B2 / #CC79A7)</span>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="examples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

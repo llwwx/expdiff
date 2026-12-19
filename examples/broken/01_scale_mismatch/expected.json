@@ -1,0 +1,4 @@
+{"story": "v2 switched OA/AA to percent. Ours on Indian Pines looks like +88.2 but is a 0.32-point drop.",
+ "cells": {"Indian Pines/Ours/oa": ["ANOMALY", "SCALE_MISMATCH"], "Indian Pines/Ours/aa": ["ANOMALY", "SCALE_MISMATCH"],
+           "Indian Pines/Ours/kappa": ["UNCHANGED", null], "Pavia U/Ours/oa": ["ANOMALY", "SCALE_MISMATCH"]},
+ "audits": ["SCALE_MISMATCH"], "hint": {"Indian Pines/Ours/oa": -0.32}, "failing": true}

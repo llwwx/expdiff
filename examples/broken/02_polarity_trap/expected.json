@@ -1,0 +1,6 @@
+{"story": "Errors went UP on Chikusei: a naive v2-v1 sign reads +0.287 RMSE as a gain.",
+ "cells": {"Chikusei/Ours/rmse": ["REGRESSED", null], "Chikusei/Ours/mae": ["REGRESSED", null],
+           "Chikusei/Ours/sam": ["REGRESSED", null], "Chikusei/Ours/psnr": ["REGRESSED", null],
+           "Houston/Ours/rmse": ["IMPROVED", null], "Houston/Ours/psnr": ["IMPROVED", null],
+           "Houston/Bicubic/rmse": ["UNCHANGED", null]},
+ "audits": [], "failing": true}

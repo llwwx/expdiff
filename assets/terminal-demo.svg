@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="570" viewBox="0 0 980 570">
+<rect width="980" height="570" rx="10" fill="#0D1117"/>
+<rect width="980" height="32" rx="10" fill="#161B22"/>
+<rect y="20" width="980" height="12" fill="#161B22"/>
+<circle cx="20" cy="16" r="5.5" fill="#FF5F56"/><circle cx="38" cy="16" r="5.5" fill="#FFBD2E"/><circle cx="56" cy="16" r="5.5" fill="#27C93F"/>
+<text x="490.0" y="20" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle" fill="#8B949E">expdiff — semantic experiment table auditor (zero runtime deps)</text>
+<text x="22" y="46" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#79C0FF" xml:space="preserve">$ expdiff examples/broken/01_scale_mismatch/v1.csv v2.csv --fail-on-regression</text>
+<text x="22" y="64" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#E6EDF3" xml:space="preserve">expdiff  v1.csv → v2.csv   key: dataset, method</text>
+<text x="22" y="82" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8B949E" xml:space="preserve">4 paired, 0 added, 0 removed rows</text>
+<text x="22" y="118" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">dataset       method  oa ↑                         aa ↑                         kappa ↑</text>
+<text x="22" y="136" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#E6EDF3" xml:space="preserve">------------  ------  ---------------------------  ---------------------------  ------------------------</text>
+<text x="22" y="154" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Indian Pines  SVM     0.8012 → 80.12 !x100? +0.00  0.7655 → 76.55 !x100? +0.00  0.7731 → 0.7731 =+0.0000</text>
+<text x="22" y="172" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Indian Pines  Ours    0.8942 → 89.10 !x100? -0.32  0.8711 → 87.11 !x100? +0.00  0.8790 → 0.8790 =+0.0000</text>
+<text x="22" y="190" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Pavia U       SVM     0.8836 → 88.36 !x100? +0.00  0.8571 → 85.71 !x100? +0.00  0.8452 → 0.8452 =+0.0000</text>
+<text x="22" y="208" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Pavia U       Ours    0.9455 → 94.55 !x100? +0.00  0.9301 → 93.01 !x100? +0.00  0.9276 → 0.9276 =+0.0000</text>
+<text x="22" y="244" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">= unchanged 4  ! anomaly 8</text>
+<text x="22" y="262" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#F778BA" xml:space="preserve">! SCALE_MISMATCH: oa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage</text>
+<text x="22" y="280" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#F778BA" xml:space="preserve">! SCALE_MISMATCH: aa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage</text>
+<text x="22" y="298" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#F778BA" xml:space="preserve"># exit code: 1 (SCALE_MISMATCH blocked merge)</text>
+<text x="22" y="334" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#79C0FF" xml:space="preserve">$ expdiff examples/broken/05_hidden_subgroup/v1.csv v2.csv --fail-on-regression</text>
+<text x="22" y="352" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#E6EDF3" xml:space="preserve">expdiff  v1.csv → v2.csv   key: model</text>
+<text x="22" y="370" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8B949E" xml:space="preserve">2 paired, 0 added, 0 removed rows</text>
+<text x="22" y="406" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">model     overall ↑             easy ↑                medium ↑              hard ↑</text>
+<text x="22" y="424" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#E6EDF3" xml:space="preserve">--------  --------------------  --------------------  --------------------  --------------------</text>
+<text x="22" y="442" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Baseline  71.40 → 71.40 =+0.00  88.20 → 88.20 =+0.00  72.10 → 72.10 =+0.00  48.90 → 48.90 =+0.00</text>
+<text x="22" y="460" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">Ours      75.30 → 76.10 ▲+0.80  91.80 → 94.90 ▲+3.10  76.40 → 78.80 ▲+2.40  52.60 → 44.10 ▼-8.50</text>
+<text x="22" y="496" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#C9D1D9" xml:space="preserve">▲ improved 3  ▼ regressed 1  = unchanged 4</text>
+<text x="22" y="514" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#F778BA" xml:space="preserve">! HIDDEN_REGRESSION: Ours: aggregate overall holds while hard regress</text>
+<text x="22" y="532" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#F778BA" xml:space="preserve"># exit code: 1 (HIDDEN_REGRESSION blocked merge)</text>
+</svg>

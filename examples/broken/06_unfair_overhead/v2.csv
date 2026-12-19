@@ -1,0 +1,4 @@
+method,mIoU,Params (M),Latency (ms),GPU
+SegFormer-B2,81.05,27.5,41.2,V100
+Mask2Former,80.44,44.0,,V100
+Ours,82.30,29.1,28.9,A100
