@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import math
 import sys
 from pathlib import Path
 from typing import List, Optional
@@ -55,9 +57,31 @@ def _load(path: str, fmt: str):
     return read_path(path, fmt)
 
 
+def _same_file(a: Path, b: Path) -> bool:
+    return a.resolve() == b.resolve() or (a.exists() and b.exists() and a.samefile(b))
+
+
+def _validate_paths(a) -> None:
+    if a.old == a.new == "-":
+        raise ValueError("stdin may supply only one input table")
+    outputs = [p for p in (a.json, a.md, a.latex, a.svg) if p]
+    if outputs.count("-") > 1:
+        raise ValueError("only one output may be written to stdout")
+    used = [Path(p) for p in (a.old, a.new) if p != "-"]
+    for p in map(Path, (p for p in outputs if p != "-")):
+        if any(_same_file(p, other) for other in used):
+            raise ValueError(f"output path conflicts with input or another report: {p}")
+        used.append(p)
+
+
+def _stdout(text: str) -> None:
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    sys.stdout.write(text.encode(encoding, errors="backslashreplace").decode(encoding))
+
+
 def _write(path: str, text: str) -> None:
     if path == "-":
-        sys.stdout.write(text)
+        _stdout(text)
     else:
         Path(path).write_text(text, encoding="utf-8")
 
@@ -72,23 +96,29 @@ def main(argv: Optional[List[str]] = None) -> int:
         a.min_delta,
     )
     try:
+        _validate_paths(a)
+        if not all(math.isfinite(x) and x >= 0 for x in (a.noise_k, a.min_delta)):
+            raise ValueError("--noise-k and --min-delta must be finite and nonnegative")
         rep = diff_tables(_load(a.old, a.format), _load(a.new, a.format), opts)
+        title = f"{Path(a.old).name} \u2192 {Path(a.new).name}"
+        for path, fn in (
+            (a.json, render_json),
+            (a.md, render_markdown),
+            (a.latex, render_latex),
+            (a.svg, lambda r: render_svg(r, title)),
+        ):
+            if path:
+                text = fn(rep)
+                if path == "-" and fn is render_json:
+                    text = json.dumps(rep.to_dict(), ensure_ascii=True, indent=2) + "\n"
+                _write(path, text)
+        if "-" not in (a.json, a.md, a.latex, a.svg):
+            force = {"always": True, "never": False}.get("never" if a.no_color else a.color)
+            names = (Path(a.old).name, Path(a.new).name)
+            _stdout(render_terminal(rep, use_color(sys.stdout, force), sys.stdout, a.only, names))
     except (OSError, ValueError) as e:
         print(f"expdiff: error: {e}", file=sys.stderr)
         return EXIT_USAGE
-    title = f"{Path(a.old).name} \u2192 {Path(a.new).name}"
-    for path, fn in (
-        (a.json, render_json),
-        (a.md, render_markdown),
-        (a.latex, render_latex),
-        (a.svg, lambda r: render_svg(r, title)),
-    ):
-        if path:
-            _write(path, fn(rep))
-    if a.json != "-":
-        force = {"always": True, "never": False}.get("never" if a.no_color else a.color)
-        names = (Path(a.old).name, Path(a.new).name)
-        sys.stdout.write(render_terminal(rep, use_color(sys.stdout, force), sys.stdout, a.only, names))
     return EXIT_FAIL if a.fail_on_regression and rep.failing() else EXIT_OK
 
 

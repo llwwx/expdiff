@@ -93,6 +93,8 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 | `--fail-on-regression` | 关闭 | 存在退化、异常或关键审计告警时返回退出码 `1` |
 | `--color {auto,always,never}` / `--no-color` | `auto` | 自动检测 TTY 与 `NO_COLOR` 环境变量 |
 
+报告输出路径不得与输入表文件或其他报告重复。使用单个 `-` 输出目标即可单独管道传递报告，不夹带终端表格；非法阈值或输出失败返回退出码 `2`。旧式 ASCII 终端上的 JSON 保留 Unicode 转义，可被标准 JSON 解析器完整恢复。
+
 ---
 
 ## 离线交互演示页

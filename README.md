@@ -95,6 +95,8 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 | `--fail-on-regression` | off | Exit `1` when failing verdicts or critical audits are present |
 | `--color {auto,always,never}` / `--no-color` | `auto` | Respects `NO_COLOR` and TTY detection automatically |
 
+Report paths must differ from both input tables and each other. Use exactly one `-` report destination to pipe a clean export without the terminal table; invalid thresholds or failed exports return exit code `2`. JSON redirected to a legacy ASCII terminal preserves Unicode with JSON escapes.
+
 ---
 
 ## Offline Static Web Demo

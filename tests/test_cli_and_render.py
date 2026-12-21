@@ -103,6 +103,46 @@ def test_cli_stdin_and_errors(tmp_path, monkeypatch, capsys):
     capsys.readouterr()
 
 
+def test_cli_output_safety(tmp_path, capsys):
+    a, b = tmp_path / "a.csv", tmp_path / "b.csv"
+    text = "method,OA\nM,10.0\n"
+    a.write_text(text, encoding="utf-8")
+    b.write_text(text, encoding="utf-8")
+    args = [str(a), str(b)]
+    assert main([*args, "--json", str(a)]) == EXIT_USAGE
+    assert a.read_text(encoding="utf-8") == text
+    out = tmp_path / "report"
+    assert main([*args, "--json", str(out), "--md", str(out)]) == EXIT_USAGE
+    assert not out.exists()
+    assert main([*args, "--json", str(tmp_path / "missing" / "out.json")]) == EXIT_USAGE
+    assert main([*args, "--json", "--md", "-"]) == EXIT_USAGE
+    for flag, v in (("--noise-k", "nan"), ("--noise-k", "-1"), ("--min-delta", "inf")):
+        assert main([*args, flag, v]) == EXIT_USAGE
+    capsys.readouterr()
+    assert main([*args, "--md", "-"]) == EXIT_OK
+    report = capsys.readouterr().out
+    assert report.startswith("## expdiff summary")
+    assert "paired," not in report
+    assert main(["-", "-", "--format", "csv"]) == EXIT_USAGE
+
+
+def test_cli_non_utf8_unicode_data(tmp_path, monkeypatch):
+    a, b = tmp_path / "旧.csv", tmp_path / "新.csv"
+    a.write_text("method,OA\n模型🚀,10.0\n", encoding="utf-8")
+    b.write_text("method,OA\n模型🚀,12.0\n", encoding="utf-8")
+    raw = io.BytesIO()
+    stream = io.TextIOWrapper(raw, encoding="ascii")
+    monkeypatch.setattr("sys.stdout", stream)
+    assert main([str(a), str(b), "--no-color"]) == EXIT_OK
+    stream.flush()
+    assert "\\u6a21" in raw.getvalue().decode("ascii")
+    stream.seek(0)
+    stream.truncate()
+    assert main([str(a), str(b), "--json"]) == EXIT_OK
+    stream.flush()
+    assert json.loads(raw.getvalue().decode("ascii"))["cells"][0]["key"] == ["模型🚀"]
+
+
 def test_cli_overrides_and_only_filter(tmp_path, capsys):
     a = tmp_path / "a.csv"
     b = tmp_path / "b.csv"
