@@ -1,27 +1,41 @@
-[![CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/ci.yml)
+# expdiff
 
-<div align="center">
+[![CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) [![Package smoke](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-# `expdiff`
+**Semantic diffs for experiment tables: distinguish real gains and regressions from misleading numerical changes.**
 
-**Zero-dependency semantic diff & audit engine for ML and remote-sensing experiment result tables.**
+**English** · [简体中文](README.zh-CN.md) · [Ablation report](docs/ablation_report.md) · [Refactor report](docs/refactor_report.md) · [Offline demo](space/index.html) · [Issues](https://github.com/llwwx/expdiff/issues)
 
-Align two versions of a results table (`CSV`, `TSV`, `JSONL`, `Markdown`, or `LaTeX booktabs`) and separate **real gains**, **real regressions**, **seed noise**, **scale/unit errors**, **hidden subgroup drops**, and **unfair hardware/overhead shifts**.
+Reordered runs, percentages mixed with fractions, seed noise, hidden subgroup regressions and hardware changes can make a naïve subtraction tell the wrong story. expdiff aligns records by experiment keys and flags suspicious differences for review. Supports CSV, TSV, JSONL, Markdown and LaTeX booktabs with zero runtime dependencies.
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml)
-[![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0%20stdlib--only-009E73.svg)](pyproject.toml)
-[![CI](https://img.shields.io/badge/CI-ruff%20%2B%20pytest%20%2B%20Node%20parity-0072B2.svg)](.github/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<img src="assets/terminal-demo.svg" width="100%" alt="Terminal demo identifying scale mismatch and hidden subgroup regression">
 
-**English** · [简体中文](README.zh-CN.md) · [Ablation Report](docs/ablation_report.md) · [Refactor Report](docs/refactor_report.md) · [Offline Web Demo](space/index.html)
+## Quickstart
 
-<br/>
+Python 3.9 or later. Install from the source checkout and audit a bundled failure case:
 
-<img src="assets/terminal-demo.svg" alt="expdiff terminal demo catching scale mismatch and hidden subgroup regression" width="100%"/>
+```bash
+git clone https://github.com/llwwx/expdiff.git
+cd expdiff
+python -m pip install .
+expdiff examples/broken/01_scale_mismatch/v1.csv examples/broken/01_scale_mismatch/v2.csv --fail-on-regression --no-color
+```
 
-</div>
+Actual output excerpt:
 
----
+```text
+= unchanged 4  ! anomaly 8
+! SCALE_MISMATCH: oa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage
+! SCALE_MISMATCH: aa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage
+```
+
+Exit code `1` is expected. OA and AA mix different scales; these are anomalies, not genuine gains. Verify a healthy comparison that exits `0`:
+
+```bash
+expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
+```
+
+For your own files: `expdiff old.csv new.csv --key dataset,method --fail-on-regression`. Add `--json` for a complete machine-readable report. Run the bundled commands from the checkout; open the offline demo locally to use it in a browser.
 
 ## Why `expdiff`?
 
@@ -54,19 +68,13 @@ Line-based `git diff` and naive `v2 - v1` scripts fail silently on real scientif
   - **SVG** diverging heatmap (`--svg`)
   - Canonical order-invariant **JSON (`expdiff/1`)** (`--json`)
   - **`--fail-on-regression`** exits with code `1` on any `REGRESSED`, `ANOMALY`, `SCALE_MISMATCH`, `HIDDEN_REGRESSION`, or `DUPLICATE_KEY` (`2` on input/usage error).
-- **Offline Interactive Web Demo ([`space/index.html`](space/index.html))**: Line-for-line zero-dependency JavaScript port ([`space/engine.js`](space/engine.js)) verified for **100% exact JSON equality** with Python across all 256 test cases ([`tests/test_js_parity.py`](tests/test_js_parity.py)).
+- **Offline Interactive Web Demo ([`space/index.html`](space/index.html))**: Line-for-line zero-dependency JavaScript port ([`space/engine.js`](space/engine.js)) verified for exact JSON equality with Python across the example, benchmark and adversarial fixtures ([`tests/test_js_parity.py`](tests/test_js_parity.py)).
 
 ---
 
-## Quickstart
+## More workflows
 
 ```bash
-# Install locally
-pip install -e .
-
-# Compare two tables (format & key columns auto-inferred)
-expdiff examples/broken/01_scale_mismatch/v1.csv examples/broken/01_scale_mismatch/v2.csv
-
 # Enforce CI regression gate (exits 1 on regression / anomaly / hidden drop)
 expdiff examples/broken/05_hidden_subgroup/v1.csv examples/broken/05_hidden_subgroup/v2.csv --fail-on-regression
 
@@ -77,7 +85,7 @@ expdiff examples/broken/07_raw_seed_runs/v1.jsonl examples/broken/07_raw_seed_ru
 expdiff examples/healthy/v1.tex examples/healthy/v2.tex \
   --md summary.md --latex diff.tex --svg diff.svg --json report.json
 
-# Pipe baseline from stdin, override polarity, filter to regressions only
+# With your own old.csv / new.csv: stdin, metric direction, and regression filter
 cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower latency --only regressed
 ```
 
@@ -112,6 +120,8 @@ Open [`space/index.html`](space/index.html) directly in any modern browser (no s
 
 ## Empirical Validation & Refactor Results
 
+The numbers below are the recorded historical benchmark snapshots. Recent CLI safety fixes were not re-timed and these measurements must not be interpreted as newly measured current-HEAD code size or timing.
+
 All evaluations run on a deterministic 240-case injected-truth benchmark (**8,210 paired cells** across four table families: remote sensing `rs`, segmentation ablation `seg`, raw multi-seed `seed`, and decorated LaTeX/Markdown `paper`; reproducible via `python -m benchmarks.ablation` and `python -m benchmarks.perf`).
 
 ### 1. Evidence-Driven Ablation Upgrades ([`docs/ablation_report.md`](docs/ablation_report.md))
@@ -139,7 +149,7 @@ All evaluations run on a deterministic 240-case injected-truth benchmark (**8,21
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `v0` (pre-upgrade) | 6 | 12,332 | 35,380 | 28 | 0.9773 | 3.98 s | 4.04 s | 63.8 / 83.9 MiB |
 | `v1` (reference) | 6 | 11,776 | 34,011 | 26 | 0.9942 | 2.31 s | 2.83 s | 57.2 / 83.9 MiB |
-| **`v2` (current)** | **5** | **10,767 (−8.6%)** | **30,572 (−10.1%)** | **0** | **0.9942** | **0.34 s (6.8× vs v1)** | **0.71 s (4.0× vs v1)** | **51.4 / 66.2 MiB (−21.1%)** |
+| **`v2` (benchmark snapshot)** | **5** | **10,767 (−8.6%)** | **30,572 (−10.1%)** | **0** | **0.9942** | **0.34 s (6.8× vs v1)** | **0.71 s (4.0× vs v1)** | **51.4 / 66.2 MiB (−21.1%)** |
 
 *(Code size is reported by lexical tokens and code characters under strict `E501` ≤ 110 chars, which cannot be gamed by line-cramming. See [`docs/refactor_report.md`](docs/refactor_report.md) for a candid breakdown of stretch targets vs. measured pure-Python limits.)*
 
@@ -162,7 +172,7 @@ expdiff/
 │   ├── polarity.json      # Metric direction, overhead, hardware, seed & aggregate lexicon
 │   ├── __init__.py        # Public API exports
 │   └── __main__.py        # `python -m expdiff` entry point
-├── space/                 # Offline static web demo (HTML/CSS/JS, 100% parity with Python)
+├── space/                 # Offline static web demo (HTML/CSS/JS, tested Python parity)
 ├── examples/              # 7 broken failure cases + 1 healthy LaTeX pair with expected.json
 ├── benchmarks/            # Deterministic 240-case generator, ablation, perf & v0/v1 oracles
 ├── tests/                 # Example contracts, Hypothesis invariants, CLI, JS parity & rule checks
@@ -187,6 +197,12 @@ python -m benchmarks.perf
 python scripts/build_space_examples.py
 python scripts/make_figures.py
 ```
+
+## Scope & contribution
+
+- Noise-band rules flag differences for investigation. They do not replace a formal significance test, prove experimental fairness, or certify absence of leakage.
+- If automatic alignment is ambiguous, supply explicit `--key` and metric directions. Unit/scale and hardware diagnostics report evidence rather than rewriting your results.
+- Report reproducible cases on [GitHub Issues](https://github.com/llwwx/expdiff/issues) with two minimized non-sensitive tables, the command, expected result and actual JSON. Core changes must satisfy the reproducibility, Python/JS parity, and stdlib-only constraints in [AGENTS.md](AGENTS.md).
 
 ## License
 

@@ -1,25 +1,41 @@
-<div align="center">
+# expdiff
 
-# `expdiff`
+[![CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) [![Package smoke](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**零运行时依赖的机器学习与遥感实验结果表语义对比与审计引擎**
+**语义化对比两份科研实验结果表，区分真正提升、真实退化与可疑数值变化。**
 
-自动对齐两个版本的实验结果表（`CSV` / `TSV` / `JSONL` / `Markdown` / `LaTeX booktabs`），区分**真实提升**、**真实退化**、**随机种子噪声**、**量纲/百分比混用错误**、**子集隐藏退化**与**硬件/开销不公平对比**。
+[English](README.md) · **简体中文** · [消融研究](docs/ablation_report.md) · [重构实证](docs/refactor_report.md) · [离线演示](space/index.html) · [问题反馈](https://github.com/llwwx/expdiff/issues)
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml)
-[![Zero Dependencies](https://img.shields.io/badge/运行时依赖-0%20纯标准库-009E73.svg)](pyproject.toml)
-[![CI](https://img.shields.io/badge/CI-ruff%20%2B%20pytest%20%2B%20Node%20parity-0072B2.svg)](.github/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+实验表重新排序、百分数和小数混用、多随机种子聚合、子集掉点与硬件改变，都会让简单数值相减产生错误结论。expdiff 按实验主键对齐两版结果，识别上述异常，并输出可用于人工复核的报告。支持 CSV、TSV、JSONL、Markdown 与 LaTeX booktabs，无运行时第三方依赖。
 
-[English](README.md) · **简体中文** · [消融实验报告](docs/ablation_report.md) · [重构与验证报告](docs/refactor_report.md) · [离线网页演示](space/index.html) · [补充声明](补充声明.txt)
+<img src="assets/terminal-demo.svg" width="100%" alt="终端演示：检出百分比量纲错配与隐藏子集退化">
 
-<br/>
+## 快速上手
 
-<img src="assets/terminal-demo.svg" alt="expdiff 终端审计演示：捕获量纲错配与隐藏子集退化" width="100%"/>
+Python 3.9 及以上，从仓库安装后检查自带失败案例：
 
-</div>
+```bash
+git clone https://github.com/llwwx/expdiff.git
+cd expdiff
+python -m pip install .
+expdiff examples/broken/01_scale_mismatch/v1.csv examples/broken/01_scale_mismatch/v2.csv --fail-on-regression --no-color
+```
 
----
+实际输出摘要：
+
+```text
+= unchanged 4  ! anomaly 8
+! SCALE_MISMATCH: oa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage
+! SCALE_MISMATCH: aa: 4 cell(s) mix a [0,1] ratio with a [0,100] percentage
+```
+
+预期退出码 `1`。这不是性能真实提升，而是 OA 和 AA 的量纲混用。正常 LaTeX 样例可验证预期退出码 `0`：
+
+```bash
+expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
+```
+
+对于自己的实验表，常用命令为 `expdiff old.csv new.csv --key dataset,method --fail-on-regression`；也可追加 `--json` 获得完整机器可读报告。使用自带表格应在仓库目录中运行，离线网页演示需在本地打开。
 
 ## 为什么需要 `expdiff`？
 
@@ -52,19 +68,13 @@
   - 矢量 **SVG** 发散热图（`--svg`）
   - 规范化、行列顺序无关的 **JSON (`expdiff/1`)** 报告（`--json`）
   - **`--fail-on-regression`**：存在任意退化、异常、量纲错配、隐藏子集退化或重复主键时返回退出码 `1`（输入/用法错误返回 `2`）。
-- **零服务器离线交互网页（[`space/index.html`](space/index.html)）**：内置与 Python 核心逐行对齐的纯 JS 引擎（[`space/engine.js`](space/engine.js)），通过 [`tests/test_js_parity.py`](tests/test_js_parity.py) 在 Node.js 下验证 **256/256 用例 100% 字节级 JSON 一致**。
+- **零服务器离线交互网页（[`space/index.html`](space/index.html)）**：内置与 Python 核心逐行对齐的纯 JS 引擎（[`space/engine.js`](space/engine.js)），通过 [`tests/test_js_parity.py`](tests/test_js_parity.py) 在 Node.js 下验证 示例、240 个基准案例及对抗样例的结构化 JSON 一致性。
 
 ---
 
-## 快速上手
+## 更多使用方式
 
 ```bash
-# 本地安装
-pip install -e .
-
-# 直接对比两个表（自动识别格式与主键列）
-expdiff examples/broken/01_scale_mismatch/v1.csv examples/broken/01_scale_mismatch/v2.csv
-
 # 开启 CI 退化门禁（捕获隐藏子集退化并返回退出码 1）
 expdiff examples/broken/05_hidden_subgroup/v1.csv examples/broken/05_hidden_subgroup/v2.csv --fail-on-regression
 
@@ -75,7 +85,7 @@ expdiff examples/broken/07_raw_seed_runs/v1.jsonl examples/broken/07_raw_seed_ru
 expdiff examples/healthy/v1.tex examples/healthy/v2.tex \
   --md summary.md --latex diff.tex --svg diff.svg --json report.json
 
-# 从标准输入读取基线表、覆盖指标方向、仅查看退化项
+# 以下命令以用户自己的 old.csv / new.csv 为例
 cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower latency --only regressed
 ```
 
@@ -109,6 +119,8 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 
 ## 消融实验与重构实测结果
 
+以下数值是报告所记录的历史基准快照；近期 CLI 安全加固后的代码规模和耗时未经重新计时，不把历史结果宣称为当前版本的新测量。
+
 全部评测基于确定性注入真值基准集（**240 组对比用例、8,210 个配对单元格**，覆盖遥感定量表 `rs`、分割消融表 `seg`、多种子原始日志 `seed`、以及论文装饰表 `paper`；可通过 `python -m benchmarks.ablation` 与 `python -m benchmarks.perf` 完整复现）。
 
 ### 1. 证据驱动的消融升级（详见 [`docs/ablation_report.md`](docs/ablation_report.md)）
@@ -136,7 +148,7 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `v0`（升级前） | 6 | 12,332 | 35,380 | 28 | 0.9773 | 3.98 s | 4.04 s | 63.8 / 83.9 MiB |
 | `v1`（参考基准） | 6 | 11,776 | 34,011 | 26 | 0.9942 | 2.31 s | 2.83 s | 57.2 / 83.9 MiB |
-| **`v2`（当前实现）** | **5** | **10,767（−8.6%）** | **30,572（−10.1%）** | **0** | **0.9942** | **0.34 s（较 v1 快 6.8×）** | **0.71 s（较 v1 快 4.0×）** | **51.4 / 66.2 MiB（−21.1%）** |
+| **`v2`（实测快照）** | **5** | **10,767（−8.6%）** | **30,572（−10.1%）** | **0** | **0.9942** | **0.34 s（较 v1 快 6.8×）** | **0.71 s（较 v1 快 4.0×）** | **51.4 / 66.2 MiB（−21.1%）** |
 
 *（代码体量按不受换行影响的词法 token 与代码字符数统计，并开启 `E501` 限制所有代码行 ≤ 110 字符；关于早期 100× / −50% 激进目标未达成的诚实复盘见 [`docs/refactor_report.md`](docs/refactor_report.md)。）*
 
@@ -161,6 +173,12 @@ python -m benchmarks.perf
 python scripts/build_space_examples.py
 python scripts/make_figures.py
 ```
+
+## 适用边界与贡献
+
+- 噪声带规则用于发现值得复核的差异，不替代正式统计显著性检验，也不能证明实验公平或没有数据泄漏。
+- 主键自动推断存在歧义时，请显式指定 `--key` 与指标方向；量纲和硬件告警仅报告证据，不替你修正实验值。
+- 通过 [Issues](https://github.com/llwwx/expdiff/issues) 提交复现案例；优先提供脱敏的两版最小表格、命令、期望结果和实际 JSON。核心语义修改应遵守 [AGENTS.md](AGENTS.md) 的 Python/JS 等价、测试和无第三方依赖约束。
 
 ## 许可协议
 
