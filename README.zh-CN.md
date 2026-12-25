@@ -1,14 +1,37 @@
-# expdiff
+<div align="center">
 
-[![CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) [![Package smoke](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<img src="assets/banner.zh-CN.svg" width="960" alt="expdiff · 变的是模型表现，还是计分单位？">
 
-**语义化对比两份科研实验结果表，区分真正提升、真实退化与可疑数值变化。**
+**按实验主键对齐结果，识别量纲混用，并区分随机波动与指标回退。**
 
-[English](README.md) · **简体中文** · [消融研究](docs/ablation_report.md) · [重构实证](docs/refactor_report.md) · [离线演示](space/index.html) · [问题反馈](https://github.com/llwwx/expdiff/issues)
+<img src="assets/badges.zh-CN.svg" height="22" alt="expdiff 0.1.0 · Python · 标准库 · Ruff">
 
-实验表重新排序、百分数和小数混用、多随机种子聚合、子集掉点与硬件改变，都会让简单数值相减产生错误结论。expdiff 按实验主键对齐两版结果，识别上述异常，并输出可用于人工复核的报告。支持 CSV、TSV、JSONL、Markdown 与 LaTeX booktabs，无运行时第三方依赖。
+[English](README.md) · **简体中文** · [CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) · [许可](LICENSE)
 
-<img src="assets/terminal-demo.svg" width="100%" alt="终端演示：检出百分比量纲错配与隐藏子集退化">
+[为什么需要 expdiff？](#为什么需要-expdiff) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+
+</div>
+
+## 为什么需要 expdiff？
+
+
+在论文消融、模型迭代和 CI 评测中，常规的 `git diff` 或简单的 `v2 - v1` 脚本会静默放过大量致命错误：
+
+| 典型陷阱（见 [`examples/broken/`](examples/broken/)） | 原始表片段（`A → B`） | 朴素 `git` / `v2 − v1` | `expdiff` 语义判定与审计 |
+|---|---|---|---|
+| **01 量纲错配** | `OA`: `0.8942 → 89.10` | 误报 `+88.21` 暴涨 | `ANOMALY` · `SCALE_MISMATCH`（提示 `x100? -0.32`） |
+| **02 极性反转** | `RMSE`: `2.104 → 2.391` | 误报 `+0.287` 提升 | `REGRESSED`（自动识别 `RMSE ↓` 越小越好） |
+| **03 行列重排与 `±` 写法** | 行倒序、列重排、`±` 改为 `+-` | 100% 文本行报红 | 按主键对齐，精准定位仅 `Ours` 变化（`+0.92 mIoU`） |
+| **04 种子噪声** | `Acc`: `94.12±0.65 → 94.16±0.65` | 误报 `+0.04` 涨点 | `NOISE`（`|+0.04| ≤ 2.0 × 合并 σ = 1.30`） |
+| **05 子集隐藏退化** | `Overall +0.80`, `Hard −8.50` | 总指标看似上涨 | `HIDDEN_REGRESSION`（CI 门禁拦截 **FAIL**） |
+| **06 不公平开销对比** | `Latency`: `18.4 (V100) → 11.2 (A100)` | 误报加速 `−39%` | `ANOMALY` · `HARDWARE_CHANGED` + `OVERHEAD_MISSING` |
+| **07 原始多种子日志** | 每个 `(task, method)` 5 条 `JSONL` | 无法按行相减 | 行序无关聚合为 `mean ± 样本 std` 后对比 |
+
+---
+
+<p align="center">
+  <img src="assets/concept.zh-CN.svg" width="960" alt="先核对计分单位，再比较结果">
+</p>
 
 ## 快速上手
 
@@ -37,21 +60,47 @@ expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --n
 
 对于自己的实验表，常用命令为 `expdiff old.csv new.csv --key dataset,method --fail-on-regression`；也可追加 `--json` 获得完整机器可读报告。使用自带表格应在仓库目录中运行，离线网页演示需在本地打开。
 
-## 为什么需要 `expdiff`？
+<p align="center">
+  <img src="assets/demo.zh-CN.svg" width="960" alt="examples/broken/01_scale_mismatch · CSV">
+</p>
 
-在论文消融、模型迭代和 CI 评测中，常规的 `git diff` 或简单的 `v2 - v1` 脚本会静默放过大量致命错误：
+终端示例的工作目录为 `examples/broken/01_scale_mismatch/`。[消融报告](docs/ablation_report.md) · [重构报告](docs/refactor_report.md) · [离线演示](space/index.html)
 
-| 典型陷阱（见 [`examples/broken/`](examples/broken/)） | 原始表片段（`A → B`） | 朴素 `git` / `v2 − v1` | `expdiff` 语义判定与审计 |
-|---|---|---|---|
-| **01 量纲错配** | `OA`: `0.8942 → 89.10` | 误报 `+88.21` 暴涨 | `ANOMALY` · `SCALE_MISMATCH`（提示 `x100? -0.32`） |
-| **02 极性反转** | `RMSE`: `2.104 → 2.391` | 误报 `+0.287` 提升 | `REGRESSED`（自动识别 `RMSE ↓` 越小越好） |
-| **03 行列重排与 `±` 写法** | 行倒序、列重排、`±` 改为 `+-` | 100% 文本行报红 | 按主键对齐，精准定位仅 `Ours` 变化（`+0.92 mIoU`） |
-| **04 种子噪声** | `Acc`: `94.12±0.65 → 94.16±0.65` | 误报 `+0.04` 涨点 | `NOISE`（`|+0.04| ≤ 2.0 × 合并 σ = 1.30`） |
-| **05 子集隐藏退化** | `Overall +0.80`, `Hard −8.50` | 总指标看似上涨 | `HIDDEN_REGRESSION`（CI 门禁拦截 **FAIL**） |
-| **06 不公平开销对比** | `Latency`: `18.4 (V100) → 11.2 (A100)` | 误报加速 `−39%` | `ANOMALY` · `HARDWARE_CHANGED` + `OVERHEAD_MISSING` |
-| **07 原始多种子日志** | 每个 `(task, method)` 5 条 `JSONL` | 无法按行相减 | 行序无关聚合为 `mean ± 样本 std` 后对比 |
+## 解读结果
 
----
+四行的 OA 和 AA 从比例换成了百分数，Kappa 则完全不变。对整张表统一乘 100 会破坏原本正确的列。
+
+```python
+from expdiff import diff_tables, read_path
+
+folder = "examples/broken/01_scale_mismatch/"
+report = diff_tables(read_path(folder + "v1.csv"), read_path(folder + "v2.csv"))
+anomalies = [c for c in report.to_dict()["cells"] if c["code"] == "SCALE_MISMATCH"]
+assert len(anomalies) == 8 and all(c["delta"] is None for c in anomalies)
+```
+
+安装后可将这条命令加入 CI，检查示例是否通过。
+
+```bash
+expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
+```
+
+## 输入、输出与退出码
+
+| 项目 | 约束 |
+| --- | --- |
+| `--key` | 用逗号分隔主键列。最多一个输入可用 `-` 读取标准输入。 |
+| `--higher` / `--lower` | 为方向不明确的指标指定优劣方向。 |
+| `--noise-k` / `--min-delta` | 两个阈值均须是有限非负数。 |
+| `--json` | 省略路径时写到标准输出。各报告路径必须互异。 |
+
+`0` 比较完成 · `1` 启用 `--fail-on-regression` 后检测到回退或异常 · `2` 参数或文件错误。
+
+示例报告中的部分字段
+
+```json
+{"schema":"expdiff/1","key":["dataset","method"],"failing":true}
+```
 
 ## 系统架构与核心能力
 
@@ -179,6 +228,21 @@ python scripts/make_figures.py
 - 噪声带规则用于发现值得复核的差异，不替代正式统计显著性检验，也不能证明实验公平或没有数据泄漏。
 - 主键自动推断存在歧义时，请显式指定 `--key` 与指标方向；量纲和硬件告警仅报告证据，不替你修正实验值。
 - 通过 [Issues](https://github.com/llwwx/expdiff/issues) 提交复现案例；优先提供脱敏的两版最小表格、命令、期望结果和实际 JSON。核心语义修改应遵守 [AGENTS.md](AGENTS.md) 的 Python/JS 等价、测试和无第三方依赖约束。
+
+## 发布前验证
+
+在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
+
+浏览器逻辑一致性测试还需要 Node.js。
+
+```bash
+python -m pip install ".[test]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
 
 ## 许可协议
 

@@ -1,16 +1,39 @@
-# expdiff
+<div align="center">
 
-[![CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) [![Package smoke](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml/badge.svg?branch=main)](https://github.com/llwwx/expdiff/actions/workflows/package-smoke.yml) [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776ab.svg)](pyproject.toml) [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-009E73.svg)](pyproject.toml) [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+<img src="assets/banner.svg" width="960" alt="expdiff · Did the score change or just its unit?">
 
-**Semantic diffs for experiment tables: distinguish real gains and regressions from misleading numerical changes.**
+**Align experiment rows, flag mixed units and separate noisy changes from regressions.**
 
-**English** · [简体中文](README.zh-CN.md) · [Ablation report](docs/ablation_report.md) · [Refactor report](docs/refactor_report.md) · [Offline demo](space/index.html) · [Issues](https://github.com/llwwx/expdiff/issues)
+<img src="assets/badges.svg" height="22" alt="expdiff 0.1.0 · Python · stdlib · Ruff">
 
-Reordered runs, percentages mixed with fractions, seed noise, hidden subgroup regressions and hardware changes can make a naïve subtraction tell the wrong story. expdiff aligns records by experiment keys and flags suspicious differences for review. Supports CSV, TSV, JSONL, Markdown and LaTeX booktabs with zero runtime dependencies.
+**English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) · [License](LICENSE)
 
-<img src="assets/terminal-demo.svg" width="100%" alt="Terminal demo identifying scale mismatch and hidden subgroup regression">
+[Why expdiff?](#why-expdiff) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
 
-## Quickstart
+</div>
+
+## Why expdiff?
+
+
+Line-based `git diff` and naive `v2 - v1` scripts fail silently on real scientific tables:
+
+| Failure Mode (see [`examples/broken/`](examples/broken/)) | Raw Snippet (`A → B`) | Naive `git` / `v2 − v1` | `expdiff` Verdict & Audit |
+|---|---|---|---|
+| **01 Scale mismatch** | `OA`: `0.8942 → 89.10` | False `+88.21` gain | `ANOMALY` · `SCALE_MISMATCH` (`x100? -0.32`) |
+| **02 Polarity trap** | `RMSE`: `2.104 → 2.391` | False `+0.287` gain | `REGRESSED` (`RMSE ↓` polarity inferred) |
+| **03 Reorder & `±`** | Rows reversed, cols permuted, `±` → `+-` | 100% lines flagged | Exact key alignment, only `Ours` changed (`+0.92 mIoU`) |
+| **04 Seed noise** | `Acc`: `94.12±0.65 → 94.16±0.65` | False `+0.04` gain | `NOISE` (`|+0.04| ≤ 2.0 × pooled σ = 1.30`) |
+| **05 Hidden subgroup** | `Overall +0.80`, `Hard −8.50` | Looks improved overall | `HIDDEN_REGRESSION` (CI gate **FAIL**) |
+| **06 Unfair overhead** | `Latency`: `18.4 (V100) → 11.2 (A100)` | False `−39%` speedup | `ANOMALY` · `HARDWARE_CHANGED` + `OVERHEAD_MISSING` |
+| **07 Raw seed logs** | 5-seed `JSONL` per `(task, method)` | Unaligned raw rows | Order-invariant `mean ± sample std` aggregation |
+
+---
+
+<p align="center">
+  <img src="assets/concept.svg" width="960" alt="Read the units before subtracting the scores">
+</p>
+
+## Quick start
 
 Python 3.9 or later. Install from the source checkout and audit a bundled failure case:
 
@@ -37,21 +60,47 @@ expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --n
 
 For your own files: `expdiff old.csv new.csv --key dataset,method --fail-on-regression`. Add `--json` for a complete machine-readable report. Run the bundled commands from the checkout; open the offline demo locally to use it in a browser.
 
-## Why `expdiff`?
+<p align="center">
+  <img src="assets/demo.svg" width="960" alt="examples/broken/01_scale_mismatch · CSV">
+</p>
 
-Line-based `git diff` and naive `v2 - v1` scripts fail silently on real scientific tables:
+The terminal view runs in `examples/broken/01_scale_mismatch/`. [Ablation report](docs/ablation_report.md) · [Refactor report](docs/refactor_report.md) · [Offline demo](space/index.html)
 
-| Failure Mode (see [`examples/broken/`](examples/broken/)) | Raw Snippet (`A → B`) | Naive `git` / `v2 − v1` | `expdiff` Verdict & Audit |
-|---|---|---|---|
-| **01 Scale mismatch** | `OA`: `0.8942 → 89.10` | False `+88.21` gain | `ANOMALY` · `SCALE_MISMATCH` (`x100? -0.32`) |
-| **02 Polarity trap** | `RMSE`: `2.104 → 2.391` | False `+0.287` gain | `REGRESSED` (`RMSE ↓` polarity inferred) |
-| **03 Reorder & `±`** | Rows reversed, cols permuted, `±` → `+-` | 100% lines flagged | Exact key alignment, only `Ours` changed (`+0.92 mIoU`) |
-| **04 Seed noise** | `Acc`: `94.12±0.65 → 94.16±0.65` | False `+0.04` gain | `NOISE` (`|+0.04| ≤ 2.0 × pooled σ = 1.30`) |
-| **05 Hidden subgroup** | `Overall +0.80`, `Hard −8.50` | Looks improved overall | `HIDDEN_REGRESSION` (CI gate **FAIL**) |
-| **06 Unfair overhead** | `Latency`: `18.4 (V100) → 11.2 (A100)` | False `−39%` speedup | `ANOMALY` · `HARDWARE_CHANGED` + `OVERHEAD_MISSING` |
-| **07 Raw seed logs** | 5-seed `JSONL` per `(task, method)` | Unaligned raw rows | Order-invariant `mean ± sample std` aggregation |
+## Reading the result
 
----
+Both OA and AA switch from ratios to percentages in four rows. Unchanged Kappa values confirm that a blanket multiplication of the whole table would damage valid columns.
+
+```python
+from expdiff import diff_tables, read_path
+
+folder = "examples/broken/01_scale_mismatch/"
+report = diff_tables(read_path(folder + "v1.csv"), read_path(folder + "v2.csv"))
+anomalies = [c for c in report.to_dict()["cells"] if c["code"] == "SCALE_MISMATCH"]
+assert len(anomalies) == 8 and all(c["delta"] is None for c in anomalies)
+```
+
+After installing the package, this command can gate a CI job.
+
+```bash
+expdiff examples/healthy/v1.tex examples/healthy/v2.tex --fail-on-regression --no-color
+```
+
+## Input, output and exit codes
+
+| Item | Contract |
+| --- | --- |
+| `--key` | Comma-separated identity columns. Use one `-` input at most for stdin. |
+| `--higher` / `--lower` | Override direction for ambiguous metrics. |
+| `--noise-k` / `--min-delta` | Both thresholds must be finite and nonnegative. |
+| `--json` | Without a path the report goes to stdout. Keep all report paths distinct. |
+
+`0` completed · `1` regression or anomaly with `--fail-on-regression` · `2` usage or file error.
+
+Selected fields from the example report
+
+```json
+{"schema":"expdiff/1","key":["dataset","method"],"failing":true}
+```
 
 ## Architecture & Capabilities
 
@@ -203,6 +252,21 @@ python scripts/make_figures.py
 - Noise-band rules flag differences for investigation. They do not replace a formal significance test, prove experimental fairness, or certify absence of leakage.
 - If automatic alignment is ambiguous, supply explicit `--key` and metric directions. Unit/scale and hardware diagnostics report evidence rather than rewriting your results.
 - Report reproducible cases on [GitHub Issues](https://github.com/llwwx/expdiff/issues) with two minimized non-sensitive tables, the command, expected result and actual JSON. Core changes must satisfy the reproducibility, Python/JS parity, and stdlib-only constraints in [AGENTS.md](AGENTS.md).
+
+## Release checks
+
+Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
+
+Install Node.js for the browser parity tests.
+
+```bash
+python -m pip install ".[test]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
 
 ## License
 
