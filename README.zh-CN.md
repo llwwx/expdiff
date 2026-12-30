@@ -25,6 +25,12 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` 在写入报告前检查对齐后的行键和列名，缺失时返回 `2`，允许新增行列。建议用 `--key` 指定稳定的主键。这项检查不统计每个随机种子，也不逐个验证单元格。加上 `--fail-on-regression` 还能检查指标退化。离线打开[演示页](space/index.html)，选择 **09 Incomplete Run**，勾选 **Require baseline** 即可复现。
 
+[下载演示视频 · 34.4 秒 · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [双语字幕](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [实测导出 `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [发布页](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="分数上升的同时，测试集还在吗？" width="880"></a>
+
+解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
 ## 为什么需要 expdiff？
 
 
@@ -222,6 +228,29 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 </p>
 
 ---
+
+## 目录结构
+
+```text
+expdiff/
+├── src/expdiff/           # 运行时仅依赖标准库，共 5 个 Python 模块，每行最多 110 个字符
+│   ├── core.py            # 解析、跨种子聚合、对齐、审计和统一的 Report
+│   ├── render.py          # 终端文本、Markdown、LaTeX、SVG 与 JSON
+│   ├── cli.py             # 命令行与退出码
+│   ├── polarity.json      # 指标方向、开销、硬件、种子和聚合词表
+│   ├── __init__.py        # 公开接口
+│   └── __main__.py        # python -m expdiff 入口
+├── space/                 # 离线静态网页，测试与 Python 结果的一致性
+├── examples/              # 8 组诊断样例和 1 组健康 LaTeX 样例，每组都有 expected.json
+├── benchmarks/            # 240 组确定性样例、消融、性能及 v0/v1 参考实现
+├── tests/                 # 样例、性质、命令行、JS 对照及规范测试
+├── scripts/               # 代码规模统计、网页样例打包、800 dpi PNG 与 EPS 生成
+├── figures/               # 800 dpi PNG 和纯矢量 EPS
+├── docs/                  # 消融与第三阶段重构报告
+├── .github/workflows/     # 跨系统 Python 和 Node.js 验证
+├── AGENTS.md / CLAUDE.md  # 工程规范由 tests/test_rules.py 核验
+└── 补充声明.txt            # 复现条件、参考样式与适用边界
+```
 
 ## 开发与验证
 

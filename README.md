@@ -25,6 +25,12 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` checks aligned row keys and column names before writing any reports. Missing entries exit `2`. New keys and columns are fine. Use `--key` for a stable identity. This check does not count individual seeds or validate every value. Pair it with `--fail-on-regression` to check the remaining metrics too. In the [offline demo](space/index.html), choose **09 Incomplete Run** and enable **Require baseline**.
 
+[Download demo · 34.4 s · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [Bilingual captions](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [Actual export `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [Release](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+
+<a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Did a score improve because the test set went missing?" width="880"></a>
+
+Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
 ## Why expdiff?
 
 
@@ -236,7 +242,7 @@ expdiff/
 │   ├── __init__.py        # Public API exports
 │   └── __main__.py        # `python -m expdiff` entry point
 ├── space/                 # Offline static web demo (HTML/CSS/JS, tested Python parity)
-├── examples/              # 7 broken failure cases + 1 healthy LaTeX pair with expected.json
+├── examples/              # 8 diagnostic cases and 1 healthy LaTeX pair, each with expected.json
 ├── benchmarks/            # Deterministic 240-case generator, ablation, perf & v0/v1 oracles
 ├── tests/                 # Example contracts, Hypothesis invariants, CLI, JS parity & rule checks
 ├── scripts/               # Code-size counter, space example bundler, 800 dpi PNG + EPS generator
@@ -284,4 +290,4 @@ python tools/check_release.py dist
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+See [LICENSE](LICENSE) for the MIT terms and [the reproducibility notes](补充声明.txt) for the environment, benchmark references, figures and scope.
