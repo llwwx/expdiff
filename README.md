@@ -21,9 +21,9 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` checks aligned row keys and column names before writing any reports. Missing entries exit `2`. New keys and columns are fine. Use `--key` for a stable identity. This check does not count individual seeds or validate every value. Pair it with `--fail-on-regression` to check the remaining metrics too. In the [offline demo](space/index.html), choose **09 Incomplete Run** and enable **Require baseline**.
 
-**Earlier interface** · [Download demo · 34.4 s · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [Bilingual captions](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [Actual export `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [Release](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+[Download demo · 34.4 s · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff-demo.mp4) · [Bilingual captions](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff-demo.vtt) · [Actual export `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff.json) · [Release](https://github.com/llwwx/expdiff/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Did a score improve because the test set went missing?" width="880"></a>
+<a href="https://github.com/llwwx/expdiff/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="Did a score improve because the test set went missing?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 

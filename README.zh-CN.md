@@ -21,9 +21,9 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` 在写入报告前检查对齐后的行键和列名，缺失时返回 `2`，允许新增行列。建议用 `--key` 指定稳定的主键。这项检查不统计每个随机种子，也不逐个验证单元格。加上 `--fail-on-regression` 还能检查指标退化。离线打开[演示页](space/index.html)，选择 **09 Incomplete Run**，勾选 **Require baseline** 即可复现。
 
-**上一版界面演示** · [下载演示视频 · 34.4 秒 · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [双语字幕](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [实测导出 `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [发布页](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+[下载演示视频 · 34.4 秒 · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff-demo.mp4) · [双语字幕](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff-demo.vtt) · [实测导出 `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/showcase-20261230/expdiff.json) · [发布页](https://github.com/llwwx/expdiff/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="分数上升的同时，测试集还在吗？" width="880"></a>
+<a href="https://github.com/llwwx/expdiff/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="分数上升的同时，测试集还在吗？" width="100%"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
 
