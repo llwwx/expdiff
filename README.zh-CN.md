@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" width="960" alt="expdiff · 变的是模型表现，还是计分单位？">
-
-**按实验主键对齐结果，识别量纲混用，并区分随机波动与指标回退。**
-
-<img src="assets/badges.zh-CN.svg" height="22" alt="expdiff 0.1.0 · Python · 标准库 · Ruff">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="expdiff · 是分数变了，还是单位变了？">
 
 [English](README.md) · **简体中文** · [CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) · [许可](LICENSE)
 
-[为什么需要 expdiff？](#为什么需要-expdiff) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+**按键对齐两版实验表，区分量纲错误、缺失行、噪声和指标退步。**
 
 </div>
 
@@ -25,11 +21,17 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` 在写入报告前检查对齐后的行键和列名，缺失时返回 `2`，允许新增行列。建议用 `--key` 指定稳定的主键。这项检查不统计每个随机种子，也不逐个验证单元格。加上 `--fail-on-regression` 还能检查指标退化。离线打开[演示页](space/index.html)，选择 **09 Incomplete Run**，勾选 **Require baseline** 即可复现。
 
-[下载演示视频 · 34.4 秒 · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [双语字幕](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [实测导出 `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [发布页](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 34.4 秒 · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [双语字幕](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [实测导出 `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [发布页](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="分数上升的同时，测试集还在吗？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[为什么需要 expdiff？](#为什么需要-expdiff) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+
+</div>
 
 ## 为什么需要 expdiff？
 
@@ -273,6 +275,8 @@ python scripts/make_figures.py
 - 通过 [Issues](https://github.com/llwwx/expdiff/issues) 提交复现案例；优先提供脱敏的两版最小表格、命令、期望结果和实际 JSON。核心语义修改应遵守 [AGENTS.md](AGENTS.md) 的 Python/JS 等价、测试和无第三方依赖约束。
 
 ## 发布前验证
+
+<img src="assets/badges.zh-CN.svg" alt="expdiff 0.1.0 · Python · 标准库 · Ruff">
 
 在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
 

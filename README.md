@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="960" alt="expdiff · Did the score change or just its unit?">
-
-**Align experiment rows, flag mixed units and separate noisy changes from regressions.**
-
-<img src="assets/badges.svg" height="22" alt="expdiff 0.1.0 · Python · stdlib · Ruff">
+<img src="assets/banner.svg" width="100%" alt="expdiff · Did the score change, or just the unit?">
 
 **English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/expdiff/actions/workflows/ci.yml) · [License](LICENSE)
 
-[Why expdiff?](#why-expdiff) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+**Compare experiment tables by key. Separate scale mismatches, missing rows and noisy deltas from real regressions.**
 
 </div>
 
@@ -25,11 +21,17 @@ expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
 
 `--require-baseline` checks aligned row keys and column names before writing any reports. Missing entries exit `2`. New keys and columns are fine. Use `--key` for a stable identity. This check does not count individual seeds or validate every value. Pair it with `--fail-on-regression` to check the remaining metrics too. In the [offline demo](space/index.html), choose **09 Incomplete Run** and enable **Require baseline**.
 
-[Download demo · 34.4 s · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [Bilingual captions](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [Actual export `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [Release](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 34.4 s · 1080p · 3.3 MB](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.mp4) · [Bilingual captions](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff-demo.vtt) · [Actual export `expdiff.json`](https://github.com/llwwx/expdiff/releases/download/demo-20261230/expdiff.json) · [Release](https://github.com/llwwx/expdiff/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/expdiff/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="Did a score improve because the test set went missing?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why expdiff?](#why-expdiff) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+
+</div>
 
 ## Why expdiff?
 
@@ -274,6 +276,8 @@ python scripts/make_figures.py
 - Report reproducible cases on [GitHub Issues](https://github.com/llwwx/expdiff/issues) with two minimized non-sensitive tables, the command, expected result and actual JSON. Core changes must satisfy the reproducibility, Python/JS parity, and stdlib-only constraints in [AGENTS.md](AGENTS.md).
 
 ## Release checks
+
+<img src="assets/badges.svg" alt="expdiff 0.1.0 · Python · stdlib · Ruff">
 
 Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
 
