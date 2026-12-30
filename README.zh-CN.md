@@ -12,6 +12,19 @@
 
 </div>
 
+**1 分钟上手 · 新结果是否漏掉了测试集？** 对比[旧表](examples/broken/09_incomplete_run/v1.csv)和[新表](examples/broken/09_incomplete_run/v2.csv)，验证集准确率从 0.80 升到 0.83，但测试集整行和 RMSE 整列都消失了。在项目根目录用 Python 3.9+ 运行以下命令。
+
+```bash
+python -m pip install .
+expdiff examples/broken/09_incomplete_run/v1.csv examples/broken/09_incomplete_run/v2.csv --key dataset --require-baseline
+```
+
+```text
+expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
+```
+
+`--require-baseline` 在写入报告前检查对齐后的行键和列名，缺失时返回 `2`，允许新增行列。建议用 `--key` 指定稳定的主键。这项检查不统计每个随机种子，也不逐个验证单元格。加上 `--fail-on-regression` 还能检查指标退化。离线打开[演示页](space/index.html)，选择 **09 Incomplete Run**，勾选 **Require baseline** 即可复现。
+
 ## 为什么需要 expdiff？
 
 
@@ -149,6 +162,7 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 | `--min-delta FLOAT` | `0.0` | `|Δ| ≤ min-delta` 直接判为 `NOISE` |
 | `--only MODE` | `all` | 终端表格过滤：`all` / `changed` / `regressed` |
 | `--json [PATH]` / `--md` / `--latex` / `--svg` | — | 导出各格式报告（`--json` 不带路径时直接输出到 stdout） |
+| `--require-baseline` | 关闭 | 缺少对齐后的基线行或列时，在写出前返回 `2`。行、列各最多预览三项。 |
 | `--fail-on-regression` | 关闭 | 存在退化、异常或关键审计告警时返回退出码 `1` |
 | `--color {auto,always,never}` / `--no-color` | `auto` | 自动检测 TTY 与 `NO_COLOR` 环境变量 |
 
@@ -160,7 +174,7 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 
 直接用浏览器打开 [`space/index.html`](space/index.html) 即可离线运行（无需启动后端、无需联网）：
 
-- 一键切换全部 8 组内置案例（7 组典型陷阱 + 1 组健康 LaTeX 案例）
+- 一键切换全部 9 组内置案例（8 组典型陷阱 + 1 组健康 LaTeX 案例）
 - 支持实时粘贴编辑、拖拽/上传本地表格文件、以及一键 `Swap A ↔ B` 对调验证反对称性
 - 支持实时调节主键、极性覆盖、`noise-k` 滑块与单元格过滤器，即时渲染矩阵视图、SVG 热图、LaTeX、Markdown 与 JSON
 

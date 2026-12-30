@@ -49,7 +49,7 @@ def _run_js_batch(items: list[dict]) -> list[dict]:
     return json.loads(proc.stdout)
 
 
-def test_js_matches_python_on_all_8_examples():
+def test_js_matches_python_on_all_examples():
     cases = sorted([p for p in (EXAMPLES / "broken").iterdir() if p.is_dir()] + [EXAMPLES / "healthy"])
     items = []
     expected = []

@@ -17,6 +17,7 @@ LABELS = {
     "05_hidden_subgroup": ("05 Hidden Subgroup", "Hard −8.5 masked", "broken"),
     "06_unfair_overhead": ("06 Unfair Overhead", "GPU & missing cost", "broken"),
     "07_raw_seed_runs": ("07 Raw Seed JSONL", "5-seed aggregation", "broken"),
+    "09_incomplete_run": ("09 Incomplete Run", "Test & RMSE omitted", "broken"),
     "healthy": ("08 Healthy LaTeX", "Clean booktabs diff", "healthy"),
 }
 
@@ -24,7 +25,7 @@ LABELS = {
 def build() -> str:
     cases = sorted(
         [p for p in (EXAMPLES / "broken").iterdir() if p.is_dir()] + [EXAMPLES / "healthy"],
-        key=lambda p: "99" if p.name == "healthy" else p.name,
+        key=lambda p: "08" if p.name == "healthy" else p.name,
     )
     items = []
     for case in cases:

@@ -57,14 +57,22 @@
         higher: csvList($("opt-higher").value),
         lower: csvList($("opt-lower").value),
         noise_k: parseFloat($("opt-k").value) || 0,
-        min_delta: parseFloat($("opt-min").value) || 0,
+        min_delta: $("opt-min").valueAsNumber,
       };
+      if (!(opts.min_delta >= 0)) throw new Error("Minimum delta must be a nonnegative number.");
       const rep = E.diffTables(ta, tb, opts);
+      if ($("opt-baseline").checked && (rep.rows_removed.length || rep.cols_removed.length)) {
+        const { rows, columns } = JSON.parse(E.renderJson(rep));
+        const preview = (items) => JSON.stringify(items.slice(0, 3));
+        throw new Error("incomplete baseline: " + rows.removed.length + " row(s) " + preview(rows.removed) +
+          ", " + columns.removed.length + " column(s) " + preview(columns.removed) + " (exit 2)");
+      }
       errBox.classList.add("hidden");
       resSec.classList.remove("hidden");
       paintReport(rep);
     } catch (e) {
-      errBox.textContent = "Parse / alignment error: " + e.message;
+      lastOut = { svg: "", latex: "", markdown: "", json: "" };
+      errBox.textContent = "Input error: " + e.message;
       errBox.classList.remove("hidden");
       resSec.classList.add("hidden");
     }
@@ -165,9 +173,12 @@
     });
   });
 
-  ["input-a", "input-b", "opt-key", "opt-higher", "opt-lower", "opt-min", "opt-only"].forEach((id) => {
+  ["input-a", "input-b", "opt-key", "opt-higher", "opt-lower", "opt-min", "opt-only", "opt-baseline"].forEach((id) => {
     $(id).addEventListener("input", () => {
-      if (id === "input-a" || id === "input-b") $("story-banner").textContent = "Editing live table — diffs recompute locally in <2 ms.";
+      if (id === "input-a" || id === "input-b") {
+        activeTitle = "Custom tables";
+        $("story-banner").textContent = "Editing live tables. Results update locally.";
+      }
       recompute();
     });
   });

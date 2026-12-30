@@ -129,3 +129,7 @@ textarea:focus { outline: 2px solid rgba(0, 114, 178, 0.25); border-color: var(-
   max-width: 1360px; margin: 12px auto 28px; padding: 0 20px; color: var(--muted);
   font-size: 0.78rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
 }
+
+.baseline-option { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 650; }
+.baseline-option span { font-weight: 400; color: var(--muted); }
+.error-box { overflow-wrap: anywhere; }

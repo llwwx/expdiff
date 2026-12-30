@@ -1,0 +1,19 @@
+{
+  "story": "Validation OA rises, but the Test row and RMSE column vanish. Enable Require baseline to catch both omissions.",
+  "cells": {
+    "Val/oa": [
+      "IMPROVED",
+      null
+    ]
+  },
+  "audits": [],
+  "failing": false,
+  "removed": [
+    [
+      "Test"
+    ]
+  ],
+  "removed_columns": [
+    "rmse"
+  ]
+}

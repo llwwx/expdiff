@@ -126,7 +126,7 @@ def test_rule_space_examples_bundle_up_to_date():
     m = re.search(r"window\.EXPDIFF_EXAMPLES\s*=\s*(\[.*\]);", bundle, re.S)
     assert m is not None
     items = json.loads(m.group(1))
-    assert len(items) == 8
+    assert len(items) == 9
     by_id = {it["id"]: it for it in items}
     cases = sorted(
         [p for p in (ROOT / "examples/broken").iterdir() if p.is_dir()] + [ROOT / "examples/healthy"]

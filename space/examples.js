@@ -87,5 +87,16 @@ window.EXPDIFF_EXAMPLES = [
     "fileB": "v2.tex",
     "a": "\\begin{tabular}{llccc}\n\\toprule\nDataset & Method & OA (\\%) $\\uparrow$ & Kappa $\\uparrow$ & Params (M) $\\downarrow$ \\\\\n\\midrule\n\\multirow{3}{*}{Indian Pines} & SpectralFormer & $81.76_{\\pm 0.42}$ & $0.792_{\\pm 0.005}$ & 0.35 \\\\\n & HybridSN & $85.13_{\\pm 0.51}$ & $0.830_{\\pm 0.006}$ & 5.12 \\\\\n & Ours & $\\mathbf{88.02_{\\pm 0.33}}$ & $\\mathbf{0.864_{\\pm 0.004}}$ & 0.92 \\\\\n\\midrule\n\\multirow{3}{*}{Pavia U} & SpectralFormer & $91.07_{\\pm 0.30}$ & $0.881_{\\pm 0.004}$ & 0.35 \\\\\n & HybridSN & $93.40_{\\pm 0.28}$ & $0.912_{\\pm 0.003}$ & 5.12 \\\\\n & Ours & $\\mathbf{95.21_{\\pm 0.25}}$ & $\\mathbf{0.936_{\\pm 0.003}}$ & 0.92 \\\\\n\\bottomrule\n\\end{tabular}\n",
     "b": "\\begin{tabular}{llccc}\n\\toprule\nDataset & Method & OA (\\%) $\\uparrow$ & Kappa $\\uparrow$ & Params (M) $\\downarrow$ \\\\\n\\midrule\n\\multirow{3}{*}{Indian Pines} & SpectralFormer & $81.76_{\\pm 0.42}$ & $0.792_{\\pm 0.005}$ & 0.35 \\\\\n & HybridSN & $85.13_{\\pm 0.51}$ & $0.830_{\\pm 0.006}$ & 5.12 \\\\\n & Ours & $\\mathbf{89.47_{\\pm 0.29}}$ & $\\mathbf{0.881_{\\pm 0.004}}$ & 0.88 \\\\\n\\midrule\n\\multirow{3}{*}{Pavia U} & SpectralFormer & $91.07_{\\pm 0.30}$ & $0.881_{\\pm 0.004}$ & 0.35 \\\\\n & HybridSN & $93.40_{\\pm 0.28}$ & $0.912_{\\pm 0.003}$ & 5.12 \\\\\n & Ours & $\\mathbf{95.98_{\\pm 0.21}}$ & $\\mathbf{0.945_{\\pm 0.003}}$ & 0.88 \\\\\n\\bottomrule\n\\end{tabular}\n"
+  },
+  {
+    "id": "09_incomplete_run",
+    "title": "09 Incomplete Run",
+    "tag": "Test & RMSE omitted",
+    "kind": "broken",
+    "story": "Validation OA rises, but the Test row and RMSE column vanish. Enable Require baseline to catch both omissions.",
+    "fileA": "v1.csv",
+    "fileB": "v2.csv",
+    "a": "dataset,OA,RMSE\nVal,0.80,4.1\nTest,0.76,4.5\n",
+    "b": "dataset,OA\nVal,0.83\n"
   }
 ];

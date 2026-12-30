@@ -31,3 +31,7 @@ def test_example_matches_expectation(case):
         assert hit["hint"] == pytest.approx(want, abs=1e-9)
     if "added" in exp:
         assert rep["rows"]["added"] == exp["added"]
+    if "removed" in exp:
+        assert rep["rows"]["removed"] == exp["removed"]
+    if "removed_columns" in exp:
+        assert rep["columns"]["removed"] == exp["removed_columns"]

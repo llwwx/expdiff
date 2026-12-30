@@ -12,6 +12,19 @@
 
 </div>
 
+**One minute · Did the new run drop a test set?** In this [baseline](examples/broken/09_incomplete_run/v1.csv) and [candidate](examples/broken/09_incomplete_run/v2.csv), validation accuracy improves from 0.80 to 0.83. The test row and RMSE column disappear. From a checkout with Python 3.9+, run
+
+```bash
+python -m pip install .
+expdiff examples/broken/09_incomplete_run/v1.csv examples/broken/09_incomplete_run/v2.csv --key dataset --require-baseline
+```
+
+```text
+expdiff: error: incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]
+```
+
+`--require-baseline` checks aligned row keys and column names before writing any reports. Missing entries exit `2`. New keys and columns are fine. Use `--key` for a stable identity. This check does not count individual seeds or validate every value. Pair it with `--fail-on-regression` to check the remaining metrics too. In the [offline demo](space/index.html), choose **09 Incomplete Run** and enable **Require baseline**.
+
 ## Why expdiff?
 
 
@@ -149,6 +162,7 @@ cat old.csv | expdiff - new.csv --format csv --higher custom_score --lower laten
 | `--min-delta FLOAT` | `0.0` | Treat `|Δ| ≤ min-delta` as `NOISE` |
 | `--only MODE` | `all` | Filter terminal table to `all`, `changed`, or `regressed` |
 | `--json [PATH]` / `--md` / `--latex` / `--svg` | — | Export reports (`--json` without path writes JSON to stdout) |
+| `--require-baseline` | off | Exit `2` before output if an aligned baseline row or column is missing. Diagnostics preview up to three of each. |
 | `--fail-on-regression` | off | Exit `1` when failing verdicts or critical audits are present |
 | `--color {auto,always,never}` / `--no-color` | `auto` | Respects `NO_COLOR` and TTY detection automatically |
 
@@ -160,7 +174,7 @@ Report paths must differ from both input tables and each other. Use exactly one 
 
 Open [`space/index.html`](space/index.html) directly in any modern browser (no server, no bundler, no network calls):
 
-- One-click presets for all 8 bundled examples (`01_scale_mismatch` through `08_healthy`)
+- One-click presets for all 9 bundled examples, including **09 Incomplete Run**
 - Live paste or file upload for CSV / TSV / JSONL / Markdown / LaTeX with Swap `A ↔ B`
 - Interactive controls for key columns, polarity overrides, noise-band slider (`k`), and filters
 - Instant Diff Matrix, SVG Heatmap, LaTeX (`booktabs`), Markdown, and JSON (`expdiff/1`) tabs with copy & download

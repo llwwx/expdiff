@@ -45,6 +45,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="exit 1 when a regression, anomaly or hidden regression is found",
     )
+    p.add_argument(
+        "--require-baseline",
+        action="store_true",
+        help="reject missing baseline row keys or columns before writing reports (exit 2)",
+    )
     p.add_argument("--color", choices=["auto", "always", "never"], default="auto")
     p.add_argument("--no-color", action="store_true", help="same as --color never")
     p.add_argument("--version", action="version", version=f"expdiff {__version__}")
@@ -100,6 +105,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not all(math.isfinite(x) and x >= 0 for x in (a.noise_k, a.min_delta)):
             raise ValueError("--noise-k and --min-delta must be finite and nonnegative")
         rep = diff_tables(_load(a.old, a.format), _load(a.new, a.format), opts)
+        if a.require_baseline and (rep.rows_removed or rep.cols_removed):
+            rows, columns = sorted(rep.rows_removed), sorted(rep.cols_removed)
+            raise ValueError(
+                f"incomplete baseline: {len(rows)} row(s) {json.dumps(rows[:3])}, "
+                f"{len(columns)} column(s) {json.dumps(columns[:3])}"
+            )
         title = f"{Path(a.old).name} \u2192 {Path(a.new).name}"
         for path, fn in (
             (a.json, render_json),

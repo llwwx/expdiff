@@ -255,3 +255,36 @@ def test_parser_and_auditor_edge_cases():
         read_text("   ", "latex")
     with pytest.raises(ValueError):
         read_text("a,b\n1,2\n", "xml")
+
+
+def test_require_baseline_prevents_partial_outputs(tmp_path, capsys):
+    case = EXAMPLES / "broken/09_incomplete_run"
+    args = [str(case / "v1.csv"), str(case / "v2.csv"), "--key", "dataset", "--fail-on-regression"]
+    assert main(args) == EXIT_OK
+    capsys.readouterr()
+    path = tmp_path / "report.md"
+    path.write_text("previous", encoding="utf-8")
+    assert main([*args, "--require-baseline", "--md", str(path), "--json"]) == EXIT_USAGE
+    captured = capsys.readouterr()
+    assert not captured.out
+    expected = 'incomplete baseline: 1 row(s) [["Test"]], 1 column(s) ["rmse"]'
+    assert captured.err.strip() == "expdiff: error: " + expected
+    assert path.read_text(encoding="utf-8") == "previous"
+
+
+@pytest.mark.parametrize(
+    "new,code",
+    [
+        ("x,OA,RMSE\nA,80,2\n", EXIT_USAGE),
+        ("x,OA\nB,70\nA,80\n", EXIT_USAGE),
+        ("x,OA,RMSE\nB,70,3\nA,80,2\nC,81,1\n", EXIT_OK),
+        ("x,OA,RMSE\nB,70,3\nA,79,2\n", EXIT_FAIL),
+    ],
+)
+def test_baseline_is_directional_and_orthogonal_to_regression(new, code, tmp_path, capsys):
+    old, candidate = tmp_path / "base.csv", tmp_path / "new.csv"
+    old.write_text("x,OA,RMSE\nA,80,2\nB,70,3\n", encoding="utf-8")
+    candidate.write_text(new, encoding="utf-8")
+    args = [str(old), str(candidate), "--key", "x", "--require-baseline", "--fail-on-regression"]
+    assert main(args) == code
+    assert ("incomplete baseline" in capsys.readouterr().err) == (code == EXIT_USAGE)
